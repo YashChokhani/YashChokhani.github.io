@@ -33,10 +33,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .top nav a:hover{background:var(--pk)}
 @media(max-width:560px){.top b{display:none}}
 </style>
-<div class="top"><div class="wrap"><b>Yash Chokhani</b><nav><a href="#about">About</a><a href="#projects">Projects</a><a href="#log">Build log</a><a href="#contact">Contact</a></nav></div></div>
+<div class="top"><div class="wrap"><b id="brand">Yash Chokhani</b><nav><a href="#about">About</a><a href="#projects">Projects</a><a href="#log">Build log</a><a href="#contact">Contact</a></nav></div></div>
 
 <style>
-header{background:var(--em);color:#04140d}
+header{background:var(--em);color:var(--onem,#04140d)}
 header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch}
 .htxt{padding:56px 32px 52px 0}
 .kick{font-weight:600;font-size:17px;margin:0 0 14px}
@@ -54,12 +54,12 @@ header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);al
 <header>
   <div class="wrap">
     <div class="htxt">
-      <p class="kick">EEE · BITS Pilani</p>
-      <h1>I build things that fly, and the electronics that fly them.</h1>
-      <p class="sub">Drones, RC aircraft, flight controllers and embedded hardware. Working toward avionics and controls engineering.</p>
+      <p class="kick" id="kick">EEE · BITS Pilani</p>
+      <h1 id="headline">I build things that fly, and the electronics that fly them.</h1>
+      <p class="sub" id="subhead">Drones, RC aircraft, flight controllers and embedded hardware. Working toward avionics and controls engineering.</p>
       <div class="cta"><a class="dark" href="#projects">See projects</a><a href="#log">Build log</a></div>
     </div>
-    <div class="hero" id="hero"><img src="media/plane-1.jpg" alt="Yash holding his green foam RC plane at the field"><span class="cap">Green foam RC plane</span></div>
+    <div class="hero" id="hero"><img id="heroImg" src="media/plane-1.jpg" alt=""><span class="cap" id="heroCap">Green foam RC plane</span></div>
   </div>
 </header>
 
@@ -67,6 +67,8 @@ header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);al
 #about .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}
 #about p{font-size:17px;max-width:62ch;margin:0 0 14px}
 .focus{border:2px solid var(--line)}
+#aboutPhoto{width:140px;height:140px;object-fit:cover;border-radius:50%;border:3px solid var(--line);margin-bottom:18px;display:block}
+#aboutPhoto[hidden]{display:none}
 .focus div{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:2px solid var(--line)}
 .focus div:last-child{border-bottom:0}
 .focus span{color:var(--mut);text-align:right}
@@ -75,10 +77,10 @@ header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);al
 <section class="sec" id="about"><div class="wrap">
   <h2>About</h2>
   <div class="grid">
-    <div>
+    <div><img id="aboutPhoto" alt="" hidden><div id="aboutText">
       <p>I'm Yash, a third-year B.Tech student in Electrical and Electronics Engineering at BITS Pilani. Most of my time goes into building aircraft and the hardware inside them: custom flight controllers, ESCs, RC links, thrust stands and test rigs.</p>
       <p>I'm aiming for avionics and controls engineering roles at aerospace, rocket and aircraft companies. This site collects my projects and a running build log of photos and videos from the bench and the field.</p>
-    </div>
+    </div></div>
     <div class="focus" id="focus"></div>
   </div>
 </div></section>
@@ -92,7 +94,7 @@ header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);al
 .pc p{margin:0;flex:1}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{font-size:13px;font-weight:600;border:2px solid var(--line);padding:1px 8px}
-.pc button{align-self:flex-start;min-height:40px;font-size:14px;background:var(--em);color:#04140d;border-color:#04140d}
+.pc button{align-self:flex-start;min-height:40px;font-size:14px;background:var(--em);color:var(--onem,#04140d);border-color:#04140d}
 .pc .n{font-size:13px;color:var(--mut)}
 </style>
 <section class="sec" id="projects"><div class="wrap">
@@ -158,7 +160,7 @@ textarea{min-height:110px;resize:vertical}
 #contact{background:var(--ink);color:var(--bg)}
 #contact .lead{color:inherit;opacity:.8}
 .links{display:flex;flex-wrap:wrap;gap:12px}
-.links a{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;background:var(--em);color:#04140d;font-weight:800;text-decoration:none;border:2px solid var(--em)}
+.links a{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;background:var(--em);color:var(--onem,#04140d);font-weight:800;text-decoration:none;border:2px solid var(--em)}
 .links .val{display:block;font-weight:400;font-size:13px}
 #cedit{margin-top:24px;background:transparent;color:inherit;border-color:currentColor;display:none}
 #cform{display:none;margin-top:20px;max-width:640px;background:var(--bg);color:var(--ink);padding:20px;border:2px solid var(--em)}
@@ -166,14 +168,14 @@ textarea{min-height:110px;resize:vertical}
 </style>
 <section class="sec" id="contact"><div class="wrap">
   <h2>Contact</h2>
-  <p class="lead">Open to internships and roles in avionics, flight controls and embedded systems.</p>
+  <p class="lead" id="contactLead">Open to internships and roles in avionics, flight controls and embedded systems.</p>
   <div class="links" id="links"></div>
 </div></section>
 
 <style>
 footer{border-top:2px solid var(--line);padding:22px 0;font-size:14px;color:var(--mut)}
 </style>
-<footer><div class="wrap">© Yash Chokhani · Electrical and Electronics Engineering, BITS Pilani</div></footer>
+<footer><div class="wrap" id="foot">© Yash Chokhani · Electrical and Electronics Engineering, BITS Pilani</div></footer>
 
 <script src="site.js"></script>
 </body>

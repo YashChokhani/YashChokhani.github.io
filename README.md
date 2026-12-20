@@ -4,7 +4,14 @@ My portfolio and build log: drones, RC aircraft, flight controllers and embedded
 
 Live site: `https://<your-github-username>.github.io/`
 
+## Easiest way to edit: the admin page
+
+Open **https://yashchokhani.github.io/admin.html**, sign in with a GitHub token (the page shows how to make one), and use the Posts, Projects, Profile and Colours tabs. Everything saves straight to this repository; the site updates 1–2 minutes later.
+
+Content now lives in two files: `posts.json` (build log) and `site.json` (profile text, project cards, contact links, colours).
+
 ---
+
 
 ## Put it online (one time, about 5 minutes)
 

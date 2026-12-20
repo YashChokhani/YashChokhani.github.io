@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Site editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f7f6;--ink:#0b0b0b;--mut:#5a5f5c;--em:#00a86b;--pk:#ffd6e0;--line:#0b0b0b;--card:#fff;--bad:#c62828}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;border-radius:0}
+button.pri{background:var(--em);color:#04140d}
+button.del{color:var(--bad);border-color:var(--bad)}
+button:disabled{opacity:.5;cursor:default}
+button.sm{min-height:34px;padding:0 10px;font-size:14px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+input[type=text],input[type=password],input[type=email],input[type=url],input[type=date],textarea,select{width:100%;font-size:16px;padding:10px 12px;border:2px solid var(--line);background:#fff;border-radius:0}
+textarea{min-height:110px;resize:vertical}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 4px}
+.hint{font-size:13px;color:var(--mut);margin:4px 0 0}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.top{background:var(--em);border-bottom:2px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap}
+.top h1{font-size:20px;margin-right:auto}
+.top a{color:#04140d;font-weight:700}
+.card{background:var(--card);border:2px solid var(--line);padding:20px;margin:20px 0}
+.tabs{display:flex;gap:6px;margin-top:20px;overflow-x:auto}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.list{display:grid;gap:10px}
+.item{display:flex;align-items:center;gap:12px;border:2px solid var(--line);background:#fff;padding:10px}
+.item img,.item .ph{width:64px;height:64px;object-fit:cover;flex:none;background:var(--pk);display:grid;place-items:center;font-size:12px;color:var(--mut)}
+.item .t{flex:1}
+.item .t b{display:block}
+.item .t span{font-size:13px;color:var(--mut)}
+.item .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.media{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.m{width:110px;border:2px solid var(--line);background:#000;position:relative}
+.m img,.m video{width:100%;height:86px;object-fit:cover;display:block}
+.m .yt{height:86px;color:#fff;display:grid;place-items:center;font-size:12px;text-align:center;padding:4px}
+.m .bar{display:flex;background:#fff}
+.m .bar button{flex:1;min-height:30px;padding:0;border:0;border-top:2px solid var(--line);font-size:14px}
+.m .bar button+button{border-left:2px solid var(--line)}
+.m .new{position:absolute;top:0;left:0;background:var(--em);font-size:11px;padding:1px 5px;font-weight:700}
+.drop{border:2px dashed var(--line);background:#fff;padding:14px;text-align:center;margin-top:10px}
+.drop.over{background:var(--pk)}
+.acts2{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;max-width:92vw;z-index:20;display:none;border:2px solid var(--em)}
+#toast.on{display:block}
+#toast.bad{border-color:var(--bad)}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.sw{display:flex;align-items:center;gap:8px;padding:6px 10px}
+.sw i{width:22px;height:22px;border:2px solid var(--line);display:inline-block}
+.preview{border:2px solid var(--line);margin-top:16px}
+.preview .h{padding:18px;font-weight:800;font-size:22px}
+.preview .b{padding:14px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.preview .btn{padding:8px 14px;border:2px solid #04140d;font-weight:700}
+input[type=color]{width:64px;height:44px;border:2px solid var(--line);padding:2px;background:#fff}
+.colorrow{display:flex;gap:10px;align-items:center}
+.imgpick{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.imgpick img{width:72px;height:72px;object-fit:cover;border:2px solid var(--line)}
+.imgpick select{flex:1;min-width:180px}
+ol.steps{padding-left:20px}ol.steps li{margin:6px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><h1>Site editor</h1><a href="./" target="_blank" rel="noopener">View site ↗</a><button class="sm" id="logout" hidden>Log out</button></div></div>
+
+<main class="wrap">
+
+<section class="card" id="login">
+  <h2>Sign in with a GitHub token</h2>
+  <p>This page edits your site's files on GitHub for you. It needs a <b>token</b> (a password just for this page) that can only change this one repository.</p>
+  <details>
+    <summary><b>How to get a token (one time, 2 minutes)</b></summary>
+    <ol class="steps">
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> (you must be signed in to GitHub).</li>
+      <li><b>Token name:</b> "Site editor". <b>Expiration:</b> pick 1 year, or longer.</li>
+      <li><b>Repository access:</b> choose <b>Only select repositories</b> and pick <b>YashChokhani/YashChokhani.github.io</b>.</li>
+      <li><b>Permissions → Repository permissions → Contents:</b> set to <b>Read and write</b>. Leave everything else alone.</li>
+      <li>Click <b>Generate token</b>, copy it (starts with <code>github_pat_</code>) and paste it below.</li>
+    </ol>
+  </details>
+  <label for="tok">Token</label>
+  <input type="password" id="tok" autocomplete="off" placeholder="github_pat_…">
+  <label style="font-weight:400;display:flex;gap:8px;align-items:center"><input type="checkbox" id="remember" checked> Remember on this device (don't tick this on a shared computer)</label>
+  <details><summary class="hint">Advanced: repository</summary>
+    <div class="row"><div><label for="owner">Owner</label><input type="text" id="owner" value="YashChokhani"></div><div><label for="repo">Repository</label><input type="text" id="repo" value="YashChokhani.github.io"></div></div>
+  </details>
+  <div class="acts2"><button class="pri" id="signin">Sign in</button><span class="hint" id="loginMsg"></span></div>
+</section>
+
+<section id="app" hidden>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="posts" aria-selected="true">Posts</button>
+    <button role="tab" data-tab="projects" aria-selected="false">Projects</button>
+    <button role="tab" data-tab="profile" aria-selected="false">Profile</button>
+    <button role="tab" data-tab="colours" aria-selected="false">Colours</button>
+  </div>
+
+  <!-- POSTS -->
+  <div data-panel="posts">
+    <div class="card" id="postList">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>Posts</h2><button class="pri" id="newPost">+ New post</button></div>
+      <p class="hint">Newest first. Changes show on your site about 1–2 minutes after saving.</p>
+      <div class="list" id="posts" style="margin-top:12px"></div>
+    </div>
+    <form class="card" id="postForm" hidden>
+      <h2 id="pfTitle">New post</h2>
+      <label for="p_title">Title</label><input type="text" id="p_title" required maxlength="140">
+      <div class="row">
+        <div><label for="p_proj">Project</label><select id="p_proj"></select></div>
+        <div><label for="p_date">Date</label><input type="date" id="p_date" required></div>
+      </div>
+      <label for="p_text">Description</label><textarea id="p_text" maxlength="8000"></textarea>
+      <label>Photos and videos</label>
+      <p class="hint">The first one is the cover. Use ← → to reorder. Photos are shrunk automatically. Videos must be under 45 MB (use a YouTube link for long ones).</p>
+      <div class="media" id="p_media"></div>
+      <div class="drop" id="p_drop">Drop photos or videos here, or <button type="button" class="sm" id="p_pick">choose files</button><input type="file" id="p_files" accept="image/*,video/mp4,video/webm,video/quicktime" multiple hidden></div>
+      <div class="row"><div><label for="p_yt">Or add a YouTube link</label><input type="url" id="p_yt" placeholder="https://youtu.be/…"></div><div style="display:flex;align-items:flex-end"><button type="button" id="p_ytadd">Add link</button></div></div>
+      <div class="acts2"><button class="pri" type="submit" id="p_save">Save post</button><button type="button" id="p_cancel">Cancel</button></div>
+    </form>
+  </div>
+
+  <!-- PROJECTS -->
+  <div data-panel="projects" hidden>
+    <div class="card" id="projList">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>Project cards</h2><button class="pri" id="newProj">+ New project</button></div>
+      <p class="hint">Shown in this order on your site. Use ↑ ↓ to reorder.</p>
+      <div class="list" id="projs" style="margin-top:12px"></div>
+    </div>
+    <form class="card" id="projForm" hidden>
+      <h2 id="jfTitle">New project</h2>
+      <label for="j_title">Title</label><input type="text" id="j_title" required maxlength="80">
+      <p class="hint">Posts are linked to a project by this title. Renaming it here also updates its posts.</p>
+      <label for="j_desc">Description</label><textarea id="j_desc" maxlength="600" style="min-height:90px"></textarea>
+      <label for="j_tags">Tags (separate with commas)</label><input type="text" id="j_tags" placeholder="Drones, 3D printing, Embedded">
+      <label>Cover photo</label><div id="j_img"></div>
+      <div class="acts2"><button class="pri" type="submit" id="j_save">Save project</button><button type="button" id="j_cancel">Cancel</button></div>
+    </form>
+  </div>
+
+  <!-- PROFILE -->
+  <form data-panel="profile" class="card" id="profForm" hidden>
+    <h2>Profile and page text</h2>
+    <div class="row">
+      <div><label for="f_name">Your name</label><input type="text" id="f_name"></div>
+      <div><label for="f_kicker">Small line above the headline</label><input type="text" id="f_kicker"></div>
+    </div>
+    <label for="f_headline">Headline</label><input type="text" id="f_headline">
+    <label for="f_subhead">Line under the headline</label><textarea id="f_subhead" style="min-height:70px"></textarea>
+    <label>Big top picture</label><div id="f_hero"></div>
+    <label for="f_herocap">Caption on the top picture</label><input type="text" id="f_herocap">
+    <label>Profile photo (round, in the About section)</label><div id="f_photo"></div>
+    <label for="f_about">About text</label><textarea id="f_about" style="min-height:160px"></textarea><p class="hint">Leave a blank line between paragraphs.</p>
+    <label for="f_focus">Focus areas (the list beside About)</label><textarea id="f_focus"></textarea><p class="hint">One per line, written as: Label | detail. Example: Flight control | Custom FCs, IMUs, PID</p>
+    <h3 style="margin-top:24px">Contact</h3>
+    <label for="f_clead">Contact section text</label><input type="text" id="f_clead">
+    <div class="row">
+      <div><label for="c_email">Email</label><input type="email" id="c_email"></div>
+      <div><label for="c_linkedin">LinkedIn link</label><input type="url" id="c_linkedin" placeholder="https://www.linkedin.com/in/…"></div>
+      <div><label for="c_github">GitHub link</label><input type="url" id="c_github" placeholder="https://github.com/YashChokhani"></div>
+      <div><label for="c_instagram">Instagram link</label><input type="url" id="c_instagram"></div>
+      <div><label for="c_youtube">YouTube link</label><input type="url" id="c_youtube"></div>
+      <div><label for="c_resume">Resume link (e.g. Google Drive)</label><input type="url" id="c_resume"></div>
+    </div>
+    <label for="f_footer">Footer text</label><input type="text" id="f_footer">
+    <div class="acts2"><button class="pri" type="submit" id="f_save">Save profile</button></div>
+  </form>
+
+  <!-- COLOURS -->
+  <form data-panel="colours" class="card" id="colForm" hidden>
+    <h2>Colours</h2>
+    <label>Ready-made schemes</label>
+    <div class="swatches" id="presets"></div>
+    <div class="row">
+      <div><label for="col_main">Main colour (top band, buttons)</label><div class="colorrow"><input type="color" id="col_main"><input type="text" id="col_main_t" maxlength="7"></div></div>
+      <div><label for="col_second">Second colour (Projects band, tags)</label><div class="colorrow"><input type="color" id="col_second"><input type="text" id="col_second_t" maxlength="7"></div></div>
+    </div>
+    <div class="preview" id="preview"><div class="h">Your headline</div><div class="b"><span class="btn" id="pv1">Button</span><span class="btn" id="pv2" style="background:#fff">Tag</span></div></div>
+    <p class="hint">Pick light, soft colours for the second colour so text stays readable. Dark mode is adjusted automatically.</p>
+    <div class="acts2"><button class="pri" type="submit" id="col_save">Save colours</button></div>
+  </form>
+</section>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let TOKEN='',OWNER='',REPO='',S=null,POSTS=[],MEDIA=[],editingPost=null,editingProj=null,pm=[];
+
+// ---------- helpers ----------
+let toastT;
+function toast(msg,bad,ms){const t=$('toast');t.textContent=msg;t.className='on'+(bad?' bad':'');clearTimeout(toastT);if(ms!==0)toastT=setTimeout(()=>t.className='',ms||4500)}
+const store={get(k){try{return localStorage.getItem(k)||sessionStorage.getItem(k)}catch{return null}},set(k,v,keep){try{(keep?localStorage:sessionStorage).setItem(k,v)}catch{}},del(k){try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch{}}};
+function b64bytes(bytes){let s='';for(let i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(s)}
+const b64text=t=>b64bytes(new TextEncoder().encode(t));
+function unb64(s){const bin=atob(s.replace(/\s/g,''));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
+const raw=p=>`https://raw.githubusercontent.com/${OWNER}/${REPO}/main/${p.split('/').map(encodeURIComponent).join('/')}`;
+const isVid=f=>/\.(mp4|webm|mov)$/i.test(f);
+const ytId=u=>(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/.exec(u||'')||[])[1];
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const slug=s=>String(s).toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g,'').trim().replace(/[\s_]+/g,'-').replace(/-+/g,'-').slice(0,40)||'item';
+const rid=()=>Math.random().toString(36).slice(2,6);
+
+async function api(path,opt={}){
+  const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}${path?'/'+path:''}`,{...opt,headers:{'Authorization':'Bearer '+TOKEN,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
+  if(r.status===404&&opt.allow404)return null;
+  if(!r.ok){let m='';try{m=(await r.json()).message}catch{}
+    if(r.status===401)throw new Error('GitHub rejected the token. It may be wrong or expired.');
+    if(r.status===403||r.status===404)throw new Error('The token can\'t access this repository. Check it has Contents: Read and write on '+OWNER+'/'+REPO+'.');
+    if(r.status===409)throw new Error('Someone else changed this file at the same time. Reload the page and try again.');
+    if(r.status===422&&/too large|size/i.test(m))throw new Error('That file is too big for GitHub. Make it smaller or use a YouTube link.');
+    throw new Error('GitHub error '+r.status+(m?': '+m:''));}
+  return r.status===204?null:r.json();
+}
+async function getSha(path){const j=await api('contents/'+path.split('/').map(encodeURIComponent).join('/')+'?ref=main',{allow404:true});return j&&j.sha}
+async function putFile(path,b64,msg){
+  const sha=await getSha(path);
+  return api('contents/'+path.split('/').map(encodeURIComponent).join('/'),{method:'PUT',body:JSON.stringify({message:msg,content:b64,branch:'main',...(sha?{sha}:{})})});
+}
+async function readJSON(path){const j=await api('contents/'+path+'?ref=main',{allow404:true});return j?JSON.parse(unb64(j.content)):null}
+const saveSite=msg=>putFile('site.json',b64text(JSON.stringify(S,null,1)+'\n'),msg);
+const savePosts=msg=>putFile('posts.json',b64text(JSON.stringify(POSTS,null,1)+'\n'),msg);
+
+async function loadMedia(){try{const l=await api('contents/media?ref=main',{allow404:true});MEDIA=(l||[]).filter(f=>f.type==='file'&&f.name!=='.gitkeep').map(f=>f.name).sort()}catch{MEDIA=[]}}
+
+// image shrink: max 1600px JPEG
+async function prepFile(file){
+  const name=slug(file.name.replace(/\.[^.]+$/,''));
+  if(file.type.startsWith('video/')||/\.(mp4|webm|mov)$/i.test(file.name)){
+    if(file.size>45*1024*1024)throw new Error(`${file.name} is ${(file.size/1048576).toFixed(0)} MB. Videos must be under 45 MB — compress it or use a YouTube link.`);
+    const ext=(/\.(mp4|webm|mov)$/i.exec(file.name)||['','mp4'])[1].toLowerCase();
+    return {name:`${name}-${rid()}.${ext}`,bytes:new Uint8Array(await file.arrayBuffer())};
+  }
+  if(file.type==='image/gif')return {name:`${name}-${rid()}.gif`,bytes:new Uint8Array(await file.arrayBuffer())};
+  let bmp;
+  try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'})}catch{throw new Error(`Can't read ${file.name}. Use a JPG or PNG photo (HEIC photos from iPhones need converting first).`)}
+  const k=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+  const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));
+  return {name:`${name}-${rid()}.jpg`,bytes:new Uint8Array(await blob.arrayBuffer())};
+}
+async function uploadFile(file,label){
+  const p=await prepFile(file);
+  toast(`Uploading ${label||file.name}…`,false,0);
+  await putFile('media/'+p.name,b64bytes(p.bytes),'Add '+p.name);
+  MEDIA.push(p.name);MEDIA.sort();
+  return p.name;
+}
+
+// ---------- sign in ----------
+async function signIn(t,o,r,keep){
+  TOKEN=t;OWNER=o;REPO=r;
+  $('signin').disabled=true;$('loginMsg').textContent='Checking…';
+  try{
+    const info=await api('');
+    if(info.permissions&&!info.permissions.push)throw new Error('This token can read but not change the repository. Set Contents to Read and write.');
+    const [s,p]=await Promise.all([readJSON('site.json'),readJSON('posts.json')]);
+    S=s||{};S.projects=S.projects||[];S.focus=S.focus||[];S.contact=S.contact||{};S.colors=S.colors||{};
+    POSTS=Array.isArray(p)?p:[];
+    POSTS.forEach(x=>{if(x.project==null&&x.tag!=null)x.project=x.tag;if(x.text==null&&x.body!=null)x.text=x.body;delete x.tag;delete x.body});
+    await loadMedia();
+    store.set('gh_tok',t,keep);store.set('gh_repo',o+'/'+r,keep);
+    $('login').hidden=true;$('app').hidden=false;$('logout').hidden=false;
+    renderPosts();renderProjs();fillProfile();fillColours();
+  }catch(e){$('loginMsg').textContent=e.message;TOKEN='';}
+  finally{$('signin').disabled=false}
+}
+$('signin').onclick=()=>{const t=$('tok').value.trim();if(!t){$('loginMsg').textContent='Paste your token first.';return}signIn(t,$('owner').value.trim(),$('repo').value.trim(),$('remember').checked)};
+$('tok').addEventListener('keydown',e=>{if(e.key==='Enter')$('signin').click()});
+$('logout').onclick=()=>{store.del('gh_tok');store.del('gh_repo');location.reload()};
+{const t=store.get('gh_tok'),r=(store.get('gh_repo')||'').split('/');if(t){if(r[1]){$('owner').value=r[0];$('repo').value=r[1]}signIn(t,$('owner').value,$('repo').value,true)}}
+
+// ---------- tabs ----------
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;
+  document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab)};
+
+// ---------- image picker (select existing or upload) ----------
+function imgPicker(host,value,onChange){
+  let cur=value||'';
+  const draw=()=>{
+    const imgs=MEDIA.filter(n=>!isVid(n));
+    host.innerHTML=`<div class="imgpick">${cur?`<img src="${esc(raw(cur))}" alt="">`:''}<select aria-label="Choose an uploaded photo"><option value="">— none —</option>${imgs.map(n=>`<option value="media/${esc(n)}"${'media/'+n===cur?' selected':''}>${esc(n)}</option>`).join('')}</select><button type="button" class="sm">Upload new…</button><input type="file" accept="image/*" hidden></div>`;
+    const [sel,btn,inp]=[host.querySelector('select'),host.querySelector('button'),host.querySelector('input')];
+    sel.onchange=()=>{cur=sel.value;onChange(cur);draw()};
+    btn.onclick=()=>inp.click();
+    inp.onchange=async()=>{const f=inp.files[0];if(!f)return;btn.disabled=true;try{const n=await uploadFile(f);cur='media/'+n;onChange(cur);toast('Photo uploaded.');draw()}catch(e){toast(e.message,true)}finally{btn.disabled=false}};
+  };
+  draw();
+}
+
+// ---------- POSTS ----------
+const sortedPosts=()=>POSTS.map((p,i)=>({p,i})).sort((a,b)=>String(b.p.date||'').localeCompare(String(a.p.date||'')));
+function thumb(f){if(!f)return '<div class="ph">no media</div>';if(ytId(f))return '<div class="ph">YouTube</div>';if(isVid(f))return '<div class="ph">video</div>';return `<img src="${esc(raw('media/'+f))}" alt="" loading="lazy">`}
+function renderPosts(){
+  $('posts').innerHTML=sortedPosts().map(({p,i})=>`<div class="item">${thumb((p.media||[]).find(f=>!isVid(f)&&!ytId(f))||(p.media||[])[0])}<div class="t"><b>${esc(p.title)}</b><span>${esc(p.date)} · ${esc(p.project||'No project')} · ${(p.media||[]).length} media</span></div><div class="acts"><button class="sm" data-edit="${i}">Edit</button><button class="sm del" data-del="${i}">Delete</button></div></div>`).join('')||'<p class="hint">No posts yet.</p>';
+}
+$('posts').onclick=async e=>{
+  const ed=e.target.closest('[data-edit]');if(ed){openPost(+ed.dataset.edit);return}
+  const dl=e.target.closest('[data-del]');if(!dl)return;
+  if(dl.dataset.sure!=='1'){dl.dataset.sure='1';dl.textContent='Tap again to delete';setTimeout(()=>{dl.dataset.sure='';dl.textContent='Delete'},4000);return}
+  const i=+dl.dataset.del,old=POSTS.slice();POSTS.splice(i,1);dl.disabled=true;
+  try{toast('Deleting…',false,0);await savePosts('Delete post');toast('Post deleted. Your site updates in 1–2 minutes.');renderPosts();renderProjs()}
+  catch(err){POSTS=old;toast(err.message,true);renderPosts()}
+};
+function projOptions(sel){
+  const titles=S.projects.map(p=>p.title);
+  if(sel&&!titles.includes(sel))titles.push(sel);
+  $('p_proj').innerHTML='<option value="">— No project —</option>'+titles.map(t=>`<option${t===sel?' selected':''}>${esc(t)}</option>`).join('');
+}
+function openPost(i){
+  editingPost=i;const p=i==null?{title:'',project:'',date:today(),text:'',media:[]}:POSTS[i];
+  $('pfTitle').textContent=i==null?'New post':'Edit post';
+  $('p_title').value=p.title||'';projOptions(p.project||'');$('p_date').value=p.date||today();$('p_text').value=p.text||'';
+  pm=(p.media||[]).map(f=>({f}));drawPM();
+  $('postList').hidden=true;$('postForm').hidden=false;$('p_title').focus();window.scrollTo(0,0);
+}
+function drawPM(){
+  $('p_media').innerHTML=pm.map((m,k)=>{
+    const src=m.file?m.url:(ytId(m.f)?'':raw('media/'+m.f));
+    const vis=ytId(m.f||'')?`<div class="yt">YouTube<br>${esc(ytId(m.f))}</div>`:(m.file?m.file.type.startsWith('video'):isVid(m.f))?`<video src="${esc(src)}" muted preload="metadata"></video>`:`<img src="${esc(src)}" alt="">`;
+    return `<div class="m">${m.file?'<span class="new">NEW</span>':''}${vis}<div class="bar"><button type="button" data-mv="${k}" data-d="-1" aria-label="Move left">←</button><button type="button" data-rm="${k}" aria-label="Remove">✕</button><button type="button" data-mv="${k}" data-d="1" aria-label="Move right">→</button></div></div>`;
+  }).join('')||'<p class="hint">No photos or videos yet.</p>';
+}
+$('p_media').onclick=e=>{
+  const rm=e.target.closest('[data-rm]');if(rm){pm.splice(+rm.dataset.rm,1);drawPM();return}
+  const mv=e.target.closest('[data-mv]');if(mv){const k=+mv.dataset.mv,j=k+(+mv.dataset.d);if(j<0||j>=pm.length)return;[pm[k],pm[j]]=[pm[j],pm[k]];drawPM()}
+};
+function addFiles(list){for(const f of list){if(!/^(image|video)\//.test(f.type)&&!/\.(mp4|mov|webm)$/i.test(f.name)){toast(`Skipped ${f.name}: not a photo or video.`,true);continue}pm.push({file:f,url:URL.createObjectURL(f)})}drawPM()}
+$('p_pick').onclick=()=>$('p_files').click();
+$('p_files').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+const dr=$('p_drop');
+dr.ondragover=e=>{e.preventDefault();dr.classList.add('over')};dr.ondragleave=()=>dr.classList.remove('over');
+dr.ondrop=e=>{e.preventDefault();dr.classList.remove('over');addFiles(e.dataTransfer.files)};
+$('p_ytadd').onclick=()=>{const u=$('p_yt').value.trim();if(!ytId(u)||!/^https:\/\//.test(u)){toast('That doesn\'t look like a YouTube link.',true);return}pm.push({f:u});$('p_yt').value='';drawPM()};
+$('p_cancel').onclick=()=>{$('postForm').hidden=true;$('postList').hidden=false};
+$('postForm').onsubmit=async e=>{
+  e.preventDefault();
+  const title=$('p_title').value.trim();if(!title){$('p_title').focus();return}
+  const btn=$('p_save');btn.disabled=true;
+  try{
+    const media=[];
+    for(let k=0;k<pm.length;k++){const m=pm[k];if(m.file){m.f=await uploadFile(m.file,`file ${k+1} of ${pm.length}`);delete m.file}media.push(m.f)}
+    const old=editingPost==null?null:POSTS[editingPost];
+    const post={id:old?.id||slug(title)+'-'+rid(),title,project:$('p_proj').value,date:$('p_date').value||today(),text:$('p_text').value.trim(),media};
+    if(editingPost==null)POSTS.push(post);else POSTS[editingPost]=post;
+    toast('Saving post…',false,0);
+    await savePosts((editingPost==null?'Add':'Update')+' post: '+title);
+    toast('Saved! Your site updates in 1–2 minutes.');
+    $('postForm').hidden=true;$('postList').hidden=false;renderPosts();renderProjs();
+  }catch(err){toast(err.message,true);drawPM()}
+  finally{btn.disabled=false}
+};
+$('newPost').onclick=()=>openPost(null);
+
+// ---------- PROJECTS ----------
+let jImg='';
+function renderProjs(){
+  $('projs').innerHTML=S.projects.map((p,i)=>{const n=POSTS.filter(x=>x.project===p.title).length;
+    return `<div class="item">${p.image?`<img src="${esc(raw(p.image))}" alt="" loading="lazy">`:'<div class="ph">no photo</div>'}<div class="t"><b>${esc(p.title)}</b><span>${n} post${n===1?'':'s'} · ${esc((p.tags||[]).join(', '))}</span></div><div class="acts"><button class="sm" data-up="${i}" aria-label="Move up">↑</button><button class="sm" data-down="${i}" aria-label="Move down">↓</button><button class="sm" data-edit="${i}">Edit</button><button class="sm del" data-del="${i}">Delete</button></div></div>`}).join('')||'<p class="hint">No projects yet.</p>';
+}
+$('projs').onclick=async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.edit!=null){openProj(+b.dataset.edit);return}
+  const old=JSON.parse(JSON.stringify(S.projects));
+  if(b.dataset.up!=null||b.dataset.down!=null){const i=+(b.dataset.up??b.dataset.down),j=i+(b.dataset.up!=null?-1:1);if(j<0||j>=S.projects.length)return;[S.projects[i],S.projects[j]]=[S.projects[j],S.projects[i]];renderProjs()}
+  else if(b.dataset.del!=null){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again';setTimeout(()=>{b.dataset.sure='';b.textContent='Delete'},4000);return}S.projects.splice(+b.dataset.del,1);renderProjs()}
+  else return;
+  try{toast('Saving…',false,0);await saveSite('Update project cards');toast('Saved! Your site updates in 1–2 minutes.')}
+  catch(err){S.projects=old;renderProjs();toast(err.message,true)}
+};
+function openProj(i){
+  editingProj=i;const p=i==null?{title:'',description:'',tags:[],image:''}:S.projects[i];
+  $('jfTitle').textContent=i==null?'New project':'Edit project';
+  $('j_title').value=p.title;$('j_desc').value=p.description||'';$('j_tags').value=(p.tags||[]).join(', ');
+  jImg=p.image||'';imgPicker($('j_img'),jImg,v=>jImg=v);
+  $('projList').hidden=true;$('projForm').hidden=false;$('j_title').focus();window.scrollTo(0,0);
+}
+$('newProj').onclick=()=>openProj(null);
+$('j_cancel').onclick=()=>{$('projForm').hidden=true;$('projList').hidden=false};
+$('projForm').onsubmit=async e=>{
+  e.preventDefault();
+  const title=$('j_title').value.trim();if(!title){$('j_title').focus();return}
+  if(S.projects.some((p,i)=>p.title===title&&i!==editingProj)){toast('Another project already has that title.',true);return}
+  const btn=$('j_save');btn.disabled=true;
+  const oldS=JSON.parse(JSON.stringify(S.projects)),oldP=JSON.parse(JSON.stringify(POSTS));
+  try{
+    const proj={title,image:jImg,description:$('j_desc').value.trim(),tags:$('j_tags').value.split(',').map(s=>s.trim()).filter(Boolean)};
+    let renamed=null;
+    if(editingProj==null)S.projects.push(proj);else{renamed=S.projects[editingProj].title!==title?S.projects[editingProj].title:null;S.projects[editingProj]=proj}
+    toast('Saving…',false,0);
+    await saveSite((editingProj==null?'Add':'Update')+' project: '+title);
+    if(renamed&&POSTS.some(p=>p.project===renamed)){POSTS.forEach(p=>{if(p.project===renamed)p.project=title});await savePosts('Rename project '+renamed+' → '+title)}
+    toast('Saved! Your site updates in 1–2 minutes.');
+    $('projForm').hidden=true;$('projList').hidden=false;renderProjs();renderPosts();
+  }catch(err){S.projects=oldS;POSTS=oldP;toast(err.message,true)}
+  finally{btn.disabled=false}
+};
+
+// ---------- PROFILE ----------
+let fHero='',fPhoto='';
+const CF=['email','linkedin','github','instagram','youtube','resume'];
+function fillProfile(){
+  $('f_name').value=S.name||'';$('f_kicker').value=S.kicker||'';$('f_headline').value=S.headline||'';$('f_subhead').value=S.subhead||'';
+  $('f_herocap').value=S.heroCaption||'';$('f_about').value=(S.about||[]).join('\n\n');
+  $('f_focus').value=(S.focus||[]).map(f=>f.label+' | '+f.detail).join('\n');
+  $('f_clead').value=S.contactLead||'';$('f_footer').value=S.footer||'';
+  CF.forEach(k=>$('c_'+k).value=S.contact[k]||'');
+  fHero=S.heroImage||'';fPhoto=S.photo||'';
+  imgPicker($('f_hero'),fHero,v=>fHero=v);imgPicker($('f_photo'),fPhoto,v=>fPhoto=v);
+}
+$('profForm').onsubmit=async e=>{
+  e.preventDefault();
+  for(const k of CF.slice(1)){const v=$('c_'+k).value.trim();if(v&&!/^https:\/\//.test(v)){toast('Links must start with https://',true);$('c_'+k).focus();return}}
+  const old=JSON.parse(JSON.stringify(S));
+  Object.assign(S,{name:$('f_name').value.trim(),kicker:$('f_kicker').value.trim(),headline:$('f_headline').value.trim(),subhead:$('f_subhead').value.trim(),
+    heroImage:fHero,heroCaption:$('f_herocap').value.trim(),photo:fPhoto,
+    about:$('f_about').value.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean),
+    focus:$('f_focus').value.split('\n').map(l=>l.split('|')).filter(a=>a[0].trim()).map(a=>({label:a[0].trim(),detail:(a.slice(1).join('|')||'').trim()})),
+    contactLead:$('f_clead').value.trim(),footer:$('f_footer').value.trim()});
+  CF.forEach(k=>S.contact[k]=$('c_'+k).value.trim());
+  const btn=$('f_save');btn.disabled=true;
+  try{toast('Saving…',false,0);await saveSite('Update profile');toast('Saved! Your site updates in 1–2 minutes.')}
+  catch(err){S=old;toast(err.message,true)}finally{btn.disabled=false}
+};
+
+// ---------- COLOURS ----------
+const PRESETS=[['Green & pink','#00a86b','#ffd6e0'],['Blue & sky','#1d4ed8','#dbeafe'],['Orange & sand','#f97316','#fde7c8'],['Purple & lilac','#7c3aed','#ede4ff'],['Red & grey','#dc2626','#ececec'],['Teal & mint','#0d9488','#d5f5ef'],['Yellow & black','#facc15','#f3f3f3'],['Navy & ice','#1e3a8a','#e0f2fe']];
+const okHex=c=>/^#[0-9a-f]{6}$/i.test(c);
+function setCol(which,v){if(!okHex(v))return;$('col_'+which).value=v;$('col_'+which+'_t').value=v;preview()}
+function onCol(c){const n=parseInt(c.slice(1),16);return (0.2126*(n>>16)+0.7152*((n>>8)&255)+0.0722*(n&255))/255<0.5?'#fff':'#04140d'}
+function preview(){const m=$('col_main').value,s=$('col_second').value;$('preview').querySelector('.h').style.background=m;$('preview').querySelector('.h').style.color=onCol(m);$('pv1').style.color=onCol(m);$('preview').querySelector('.b').style.background=s;$('pv1').style.background=m}
+function fillColours(){
+  $('presets').innerHTML=PRESETS.map(([n,a,b],i)=>`<button type="button" class="sw" data-p="${i}"><i style="background:${a}"></i><i style="background:${b}"></i>${esc(n)}</button>`).join('');
+  setCol('main',S.colors.main||'#00a86b');setCol('second',S.colors.second||'#ffd6e0');
+}
+$('presets').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PRESETS[+b.dataset.p];setCol('main',p[1]);setCol('second',p[2])};
+for(const w of ['main','second']){$('col_'+w).oninput=()=>setCol(w,$('col_'+w).value);$('col_'+w+'_t').oninput=()=>{const v=$('col_'+w+'_t').value.trim();if(okHex(v))setCol(w,v)}}
+$('colForm').onsubmit=async e=>{
+  e.preventDefault();const old={...S.colors};
+  S.colors={main:$('col_main').value,second:$('col_second').value};
+  const btn=$('col_save');btn.disabled=true;
+  try{toast('Saving…',false,0);await saveSite('Update colours');toast('Saved! Your site updates in 1–2 minutes.')}
+  catch(err){S.colors=old;toast(err.message,true)}finally{btn.disabled=false}
+};
+}
+</script>
+</body>
+</html>

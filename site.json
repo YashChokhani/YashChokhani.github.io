@@ -1,8 +1,149 @@
 {
+ "name": "Yash Chokhani",
+ "kicker": "EEE · BITS Pilani",
+ "headline": "I build things that fly, and the electronics that fly them.",
+ "subhead": "Drones, RC aircraft, flight controllers and embedded hardware. Working toward avionics and controls engineering.",
+ "heroImage": "media/plane-1.jpg",
+ "heroCaption": "Green foam RC plane",
+ "photo": "",
+ "about": [
+  "I'm Yash, a third-year B.Tech student in Electrical and Electronics Engineering at BITS Pilani. Most of my time goes into building aircraft and the hardware inside them: custom flight controllers, ESCs, RC links, thrust stands and test rigs.",
+  "I'm aiming for avionics and controls engineering roles at aerospace, rocket and aircraft companies. This site collects my projects and a running build log of photos and videos from the bench and the field."
+ ],
+ "focus": [
+  {
+   "label": "Flight control",
+   "detail": "Custom FCs, IMUs, PID"
+  },
+  {
+   "label": "Embedded",
+   "detail": "ESP32-S3, STM32, Teensy"
+  },
+  {
+   "label": "Power electronics",
+   "detail": "ESCs, SMPS, buck converters"
+  },
+  {
+   "label": "RC and radio",
+   "detail": "ELRS / CRSF, PPM, RadioMaster"
+  },
+  {
+   "label": "Fabrication",
+   "detail": "3D printing, PCB design"
+  },
+  {
+   "label": "Certification",
+   "detail": "Working toward DGCA RPC"
+  }
+ ],
+ "contactLead": "Open to internships and roles in avionics, flight controls and embedded systems.",
+ "contact": {
   "email": "",
   "linkedin": "",
   "github": "",
   "instagram": "",
   "youtube": "",
   "resume": ""
+ },
+ "colors": {
+  "main": "#00a86b",
+  "second": "#ffd6e0"
+ },
+ "footer": "© Yash Chokhani · Electrical and Electronics Engineering, BITS Pilani",
+ "projects": [
+  {
+   "title": "Drone charging station",
+   "image": "media/charging-5.jpg",
+   "description": "A landing-pad charging station for drones: SMPS and buck converters, relay switching, and LCD and watt-meter readouts of voltage and current.",
+   "tags": [
+    "Power electronics",
+    "ESP32",
+    "Drones"
+   ]
+  },
+  {
+   "title": "3D-printed micro quadcopter",
+   "image": "media/drone3d-5.jpg",
+   "description": "A micro quad on a 3D-printed frame with built-in prop guards, coreless motors, and a flight controller I hand-wired on perfboard.",
+   "tags": [
+    "Drones",
+    "3D printing",
+    "Embedded"
+   ]
+  },
+  {
+   "title": "ESP32-S3 RC flight controller",
+   "image": "media/esp32fc-1.jpg",
+   "description": "A tiny flight controller on an ESP32-S3 Zero that reads an ELRS receiver over CRSF and drives servos and an ESC for RC planes.",
+   "tags": [
+    "ELRS",
+    "IMU",
+    "ESP32-S3"
+   ]
+  },
+  {
+   "title": "Green foam RC plane",
+   "image": "media/plane-1.jpg",
+   "description": "A hand-launch foam glider converted to RC with twin coreless motors on the wing and servos for the ailerons and elevator.",
+   "tags": [
+    "Fixed-wing",
+    "Coreless"
+   ]
+  },
+  {
+   "title": "F-22 foam RC jet",
+   "image": "media/f22-4.jpg",
+   "description": "A foam-board F-22 Raptor RC model, built and flown at the Birla Gliding Club.",
+   "tags": [
+    "Fixed-wing",
+    "Scratch build"
+   ]
+  },
+  {
+   "title": "Gimbal flight stick",
+   "image": "",
+   "description": "A heavy-duty gimbal joystick on 20x20 extrusion for flight sims, also feeding a RadioMaster Pocket as a PPM trainer input.",
+   "tags": [
+    "HID",
+    "ESP32-S3"
+   ]
+  },
+  {
+   "title": "Peltier cooler",
+   "image": "media/fridge-5.jpg",
+   "description": "A thermoelectric cooler with a water block, finned heatsink and fan, run from an SMPS with digital temperature and power readouts.",
+   "tags": [
+    "Thermal",
+    "Power"
+   ]
+  },
+  {
+   "title": "Custom UAV flight controller",
+   "image": "",
+   "description": "In progress: an STM32/Teensy flight controller and a crash-tolerant fixed-wing test rig for control-algorithm research.",
+   "tags": [
+    "Controls",
+    "Embedded"
+   ]
+  },
+  {
+   "title": "Ducted EDF",
+   "image": "",
+   "description": "In progress: a 3D-printed ducted fan on a D1804 2480KV motor with a 5-blade prop and rear stator fins to cancel torque.",
+   "tags": [
+    "Propulsion",
+    "3D printing"
+   ]
+  },
+  {
+   "title": "Coreless thrust stand and brushed ESC",
+   "image": "",
+   "description": "In progress: a thrust stand for 716 to 8520 coreless motors, and a DIY brushed ESC on my own PCB.",
+   "tags": [
+    "Test rig",
+    "Power",
+    "PCB"
+   ]
+  }
+ ]
 }
