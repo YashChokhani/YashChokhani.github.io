@@ -1,0 +1,106 @@
+[
+ {
+  "id": "esp32s3-fc",
+  "title": "ESP32-S3 flight controller board",
+  "project": "ESP32-S3 RC flight controller",
+  "date": "2026-12-14",
+  "text": "Packed the ESP32-S3 Zero onto a small hand-wired perfboard with header pins for servo and ESC outputs, reading the ELRS receiver over CRSF.",
+  "media": [
+   "esp32fc-1.jpg",
+   "esp32fc-2.jpg",
+   "esp32fc-v1.mp4"
+  ]
+ },
+ {
+  "id": "green-foam-plane",
+  "title": "Green foam RC plane flying",
+  "project": "Green foam RC plane",
+  "date": "2026-12-03",
+  "text": "The foam glider converted to RC with twin coreless motors on the wing. Out at the field for test flights.",
+  "media": [
+   "plane-1.jpg",
+   "plane-2.jpg",
+   "plane-v1.mp4",
+   "plane-v2.mp4"
+  ]
+ },
+ {
+  "id": "flight-stick",
+  "title": "Gimbal flight stick",
+  "project": "Gimbal flight stick",
+  "date": "2026-11-27",
+  "text": "The heavy-duty gimbal joystick in action.",
+  "media": [
+   "stick-v1.mp4"
+  ]
+ },
+ {
+  "id": "drone-charging-station",
+  "title": "Drone charging station",
+  "project": "Drone charging station",
+  "date": "2026-11-19",
+  "text": "The charging station on its board: SMPS, buck converters, relays, LCDs and a watt meter for voltage and current, plus the landing pads.",
+  "media": [
+   "charging-5.jpg",
+   "charging-1.jpg",
+   "charging-2.jpg",
+   "charging-3.jpg",
+   "charging-4.jpg",
+   "charging-6.jpg",
+   "charging-7.jpg",
+   "charging-8.jpg",
+   "charging-9.jpg",
+   "charging-10.jpg",
+   "charging-v1.mp4",
+   "charging-v2.mp4",
+   "charging-v3.mp4",
+   "charging-v4.mp4"
+  ]
+ },
+ {
+  "id": "micro-quad",
+  "title": "3D-printed micro quadcopter",
+  "project": "3D-printed micro quadcopter",
+  "date": "2026-09-03",
+  "text": "From a hand-wired perfboard flight controller to a 3D-printed frame with built-in prop guards and coreless motors.",
+  "media": [
+   "drone3d-5.jpg",
+   "drone3d-1.jpg",
+   "drone3d-2.jpg",
+   "drone3d-3.jpg",
+   "drone3d-4.jpg",
+   "drone3d-6.jpg"
+  ]
+ },
+ {
+  "id": "peltier-cooler",
+  "title": "Peltier cooler",
+  "project": "Peltier cooler",
+  "date": "2026-08-31",
+  "text": "A thermoelectric cooler with a water block, finned heatsink and fan, powered from an SMPS with digital readouts.",
+  "media": [
+   "fridge-5.jpg",
+   "fridge-1.jpg",
+   "fridge-2.jpg",
+   "fridge-3.jpg",
+   "fridge-4.jpg",
+   "fridge-6.jpg",
+   "fridge-7.jpg"
+  ]
+ },
+ {
+  "id": "f22",
+  "title": "F-22 foam RC jet",
+  "project": "F-22 foam RC jet",
+  "date": "2025-02-10",
+  "text": "Foam-board F-22 Raptor, from the workbench to the Birla Gliding Club.",
+  "media": [
+   "f22-4.jpg",
+   "f22-1.jpg",
+   "f22-2.jpg",
+   "f22-3.jpg",
+   "f22-v1.mp4",
+   "f22-v2.mp4"
+  ]
+ }
+]
