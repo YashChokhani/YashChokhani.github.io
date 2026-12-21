@@ -65,6 +65,15 @@
    ]
   },
   {
+   "title": "F-22 foam RC jet",
+   "image": "media/f22-4.jpg",
+   "description": "A foam-board F-22 Raptor RC model, built and flown at the Birla Gliding Club.",
+   "tags": [
+    "Fixed-wing",
+    "Scratch build"
+   ]
+  },
+  {
    "title": "3D-printed micro quadcopter",
    "image": "media/drone3d-5.jpg",
    "description": "A micro quad on a 3D-printed frame with built-in prop guards, coreless motors, and a flight controller I hand-wired on perfboard.",
@@ -72,15 +81,6 @@
     "Drones",
     "3D printing",
     "Embedded"
-   ]
-  },
-  {
-   "title": "F-22 foam RC jet",
-   "image": "media/f22-4.jpg",
-   "description": "A foam-board F-22 Raptor RC model, built and flown at the Birla Gliding Club.",
-   "tags": [
-    "Fixed-wing",
-    "Scratch build"
    ]
   },
   {
