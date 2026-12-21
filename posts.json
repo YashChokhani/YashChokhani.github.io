@@ -122,5 +122,77 @@
    "wateralarm-2.jpg",
    "wateralarm-3.jpg"
   ]
+ },
+ {
+  "id": "f450-custom-fc",
+  "title": "Custom flight controller on the F450",
+  "project": "F450 custom flight controller",
+  "date": "2026-09-12",
+  "text": "STM32 Black Pill, IMU and OLED wired up on perfboard, then mounted on the F450 frame for its first test.",
+  "media": [
+   "f450-2.jpg",
+   "f450-v1.mp4",
+   "f450-3.jpg",
+   "f450-5.jpg",
+   "f450-1.jpg",
+   "f450-4.jpg"
+  ]
+ },
+ {
+  "id": "three-controllers",
+  "title": "Three handheld RC controllers",
+  "project": "Three handheld RC controllers",
+  "date": "2026-08-25",
+  "text": "Pico, ESP32 and Teensy versions side by side: twin thumbsticks, OLED displays and hand-routed wiring on the back.",
+  "media": [
+   "ctl-1.jpg",
+   "ctl-2.jpg",
+   "ctl-3.jpg",
+   "ctl-4.jpg",
+   "ctl-5.jpg",
+   "ctl-6.jpg",
+   "ctl-7.jpg"
+  ]
+ },
+ {
+  "id": "hotas-printed",
+  "title": "3D-printed HOTAS: stick grip and throttle",
+  "project": "Gimbal flight stick",
+  "date": "2026-08-25",
+  "text": "The printed parts for the flight stick: an ergonomic stick grip on the gimbal, and a separate throttle quadrant.",
+  "media": [
+   "hotas-1.jpg",
+   "hotas-2.jpg",
+   "hotas-3.jpg",
+   "hotas-4.jpg",
+   "hotas-5.jpg"
+  ]
+ },
+ {
+  "id": "foam-cutter",
+  "title": "Hot-wire foam cutter",
+  "project": "Hot-wire foam cutter (group project)",
+  "date": "2025-04-11",
+  "text": "Cutting letters and a nose cone out of foam blocks on our CNC hot-wire cutter with its rotary table.",
+  "media": [
+   "foam-1.jpg",
+   "foam-v5.mp4",
+   "foam-v4.mp4",
+   "foam-2.jpg",
+   "foam-v1.mp4",
+   "foam-v2.mp4",
+   "foam-v3.mp4",
+   "foam-3.jpg"
+  ]
+ },
+ {
+  "id": "rocket-launcher",
+  "title": "Remote rocket launch",
+  "project": "Remote rocket launch controller",
+  "date": "2024-10-22",
+  "text": "Launching from a safe distance with the electric ignition controller.",
+  "media": [
+   "rocket-v1.mp4"
+  ]
  }
 ]

@@ -85,6 +85,16 @@
    ]
   },
   {
+   "title": "F450 custom flight controller",
+   "image": "media/f450-2.jpg",
+   "description": "A flight controller built from scratch for an F450 quadcopter: an STM32 Black Pill with an IMU and an OLED display, hand-wired on perfboard, then test-flown on the F450 frame.",
+   "tags": [
+    "STM32",
+    "IMU",
+    "Quadcopter"
+   ]
+  },
+  {
    "title": "Green foam RC plane",
    "image": "media/plane-1.jpg",
    "description": "A hand-launch foam glider converted to RC with twin coreless motors on the wing and servos for the ailerons and elevator.",
@@ -109,6 +119,36 @@
    "tags": [
     "HID",
     "ESP32-S3"
+   ]
+  },
+  {
+   "title": "Three handheld RC controllers",
+   "image": "media/ctl-1.jpg",
+   "description": "Three generations of handheld controllers on perfboard, each with twin thumbsticks and an OLED: Raspberry Pi Pico with an external ADC, ESP32 with calibration, and Teensy 4.1 for tighter timing and more analog inputs. Used to fly small drones and planes, and the base for the flight stick.",
+   "tags": [
+    "Raspberry Pi Pico",
+    "ESP32",
+    "Teensy 4.1"
+   ]
+  },
+  {
+   "title": "Hot-wire foam cutter (group project)",
+   "image": "media/foam-1.jpg",
+   "description": "A group-built CNC hot-wire foam cutter with a rotary table, used to cut letters, nose cones and aircraft parts from foam blocks.",
+   "tags": [
+    "CNC",
+    "Fabrication",
+    "Team project"
+   ]
+  },
+  {
+   "title": "Remote rocket launch controller",
+   "image": "media/rocket-1.jpg",
+   "description": "A launch controller that ignites small rockets electrically from a safe distance.",
+   "tags": [
+    "Electronics",
+    "Ignition",
+    "Rocketry"
    ]
   },
   {
