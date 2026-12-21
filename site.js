@@ -95,6 +95,7 @@ document.addEventListener('click',e=>{
 function renderLinks(){
   const c=S.contact||{},L=[];
   if(c.email)L.push([`mailto:${c.email}`,'Email',c.email]);
+  if(c.bitsEmail)L.push([`mailto:${c.bitsEmail}`,'BITS email',c.bitsEmail]);
   for(const [k,n] of [['linkedin','LinkedIn'],['github','GitHub'],['resume','Resume'],['youtube','YouTube'],['instagram','Instagram']])
     if(/^https:\/\//.test(c[k]||''))L.push([c[k],n,'']);
   $('links').innerHTML=L.length?L.map(([h,n,v])=>`<a href="${esc(h)}" target="_blank" rel="noopener">${esc(n)}${v?` <small>${esc(v)}</small>`:''} ↗</a>`).join(''):'<p style="margin:0;opacity:.85">Contact links coming soon.</p>';

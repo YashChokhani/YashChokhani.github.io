@@ -165,6 +165,7 @@ ol.steps{padding-left:20px}ol.steps li{margin:6px 0}
     <label for="f_clead">Contact section text</label><input type="text" id="f_clead">
     <div class="row">
       <div><label for="c_email">Email</label><input type="email" id="c_email"></div>
+      <div><label for="c_bitsEmail">BITS / college email</label><input type="email" id="c_bitsEmail"></div>
       <div><label for="c_linkedin">LinkedIn link</label><input type="url" id="c_linkedin" placeholder="https://www.linkedin.com/in/…"></div>
       <div><label for="c_github">GitHub link</label><input type="url" id="c_github" placeholder="https://github.com/YashChokhani"></div>
       <div><label for="c_instagram">Instagram link</label><input type="url" id="c_instagram"></div>
@@ -413,7 +414,7 @@ $('projForm').onsubmit=async e=>{
 
 // ---------- PROFILE ----------
 let fHero='',fPhoto='';
-const CF=['email','linkedin','github','instagram','youtube','resume'];
+const CF=['email','bitsEmail','linkedin','github','instagram','youtube','resume'];
 function fillProfile(){
   $('f_name').value=S.name||'';$('f_kicker').value=S.kicker||'';$('f_headline').value=S.headline||'';$('f_subhead').value=S.subhead||'';
   $('f_herocap').value=S.heroCaption||'';$('f_about').value=(S.about||[]).join('\n\n');
@@ -425,7 +426,7 @@ function fillProfile(){
 }
 $('profForm').onsubmit=async e=>{
   e.preventDefault();
-  for(const k of CF.slice(1)){const v=$('c_'+k).value.trim();if(v&&!/^https:\/\//.test(v)){toast('Links must start with https://',true);$('c_'+k).focus();return}}
+  for(const k of CF.slice(2)){const v=$('c_'+k).value.trim();if(v&&!/^https:\/\//.test(v)){toast('Links must start with https://',true);$('c_'+k).focus();return}}
   const old=JSON.parse(JSON.stringify(S));
   Object.assign(S,{name:$('f_name').value.trim(),kicker:$('f_kicker').value.trim(),headline:$('f_headline').value.trim(),subhead:$('f_subhead').value.trim(),
     heroImage:fHero,heroCaption:$('f_herocap').value.trim(),photo:fPhoto,
