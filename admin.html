@@ -216,20 +216,36 @@ const slug=s=>String(s).toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g,'').
 const rid=()=>Math.random().toString(36).slice(2,6);
 
 async function api(path,opt={}){
-  const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}${path?'/'+path:''}`,{...opt,headers:{'Authorization':'Bearer '+TOKEN,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
+  const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}${path?'/'+path:''}`,{...opt,cache:'no-store',headers:{'Authorization':'Bearer '+TOKEN,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
   if(r.status===404&&opt.allow404)return null;
   if(!r.ok){let m='';try{m=(await r.json()).message}catch{}
     if(r.status===401)throw new Error('GitHub rejected the token. It may be wrong or expired.');
     if(r.status===403||r.status===404)throw new Error('The token can\'t access this repository. Check it has Contents: Read and write on '+OWNER+'/'+REPO+'.');
-    if(r.status===409)throw new Error('Someone else changed this file at the same time. Reload the page and try again.');
+    if(r.status===409||(r.status===422&&/sha/i.test(m))){const e=new Error('GitHub was still saving your last change. Wait a few seconds and try again.');e.conflict=true;throw e}
     if(r.status===422&&/too large|size/i.test(m))throw new Error('That file is too big for GitHub. Make it smaller or use a YouTube link.');
     throw new Error('GitHub error '+r.status+(m?': '+m:''));}
   return r.status===204?null:r.json();
 }
 async function getSha(path){const j=await api('contents/'+path.split('/').map(encodeURIComponent).join('/')+'?ref=main',{allow404:true});return j&&j.sha}
-async function putFile(path,b64,msg){
-  const sha=await getSha(path);
-  return api('contents/'+path.split('/').map(encodeURIComponent).join('/'),{method:'PUT',body:JSON.stringify({message:msg,content:b64,branch:'main',...(sha?{sha}:{})})});
+// Saves run one at a time, and remember each file's latest version, so quick clicks never clash.
+const SHA={};let queue=Promise.resolve();
+function putFile(path,b64,msg){
+  const job=queue.then(async()=>{
+    const url='contents/'+path.split('/').map(encodeURIComponent).join('/');
+    for(let attempt=0;;attempt++){
+      const sha=attempt===0&&SHA[path]!==undefined?SHA[path]:await getSha(path);
+      try{
+        const r=await api(url,{method:'PUT',body:JSON.stringify({message:msg,content:b64,branch:'main',...(sha?{sha}:{})})});
+        if(r&&r.content&&r.content.sha)SHA[path]=r.content.sha;
+        return r;
+      }catch(e){
+        if(e.conflict&&attempt<3){delete SHA[path];await new Promise(res=>setTimeout(res,1200*(attempt+1)));continue}
+        throw e;
+      }
+    }
+  });
+  queue=job.catch(()=>{});
+  return job;
 }
 async function readJSON(path){const j=await api('contents/'+path+'?ref=main',{allow404:true});return j?JSON.parse(unb64(j.content)):null}
 const saveSite=msg=>putFile('site.json',b64text(JSON.stringify(S,null,1)+'\n'),msg);
