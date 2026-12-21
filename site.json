@@ -85,6 +85,15 @@
    ]
   },
   {
+   "title": "F-22 foam RC jet",
+   "image": "media/f22-4.jpg",
+   "description": "A foam-board F-22 Raptor RC model, built and flown at the Birla Gliding Club.",
+   "tags": [
+    "Fixed-wing",
+    "Scratch build"
+   ]
+  },
+  {
    "title": "F450 custom flight controller",
    "image": "media/f450-2.jpg",
    "description": "A flight controller built from scratch for an F450 quadcopter: an STM32 Black Pill with an IMU and an OLED display, hand-wired on perfboard, then test-flown on the F450 frame.",
@@ -92,15 +101,6 @@
     "STM32",
     "IMU",
     "Quadcopter"
-   ]
-  },
-  {
-   "title": "F-22 foam RC jet",
-   "image": "media/f22-4.jpg",
-   "description": "A foam-board F-22 Raptor RC model, built and flown at the Birla Gliding Club.",
-   "tags": [
-    "Fixed-wing",
-    "Scratch build"
    ]
   },
   {
