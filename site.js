@@ -59,14 +59,17 @@ $('pgrid').addEventListener('click',e=>{const b=e.target.closest('[data-proj]');
 // ---------- gallery ----------
 function gallery(p){
   const md=p.media||[];if(!md.length)return '';
-  const n=md.length,cls=n===1?'n1':n===2?'n2':n===3?'n3':'n4',show=n>=4?Math.min(n,5):n;
-  return `<div class="gal ${cls}">${md.slice(0,show).map((f,k)=>{
+  const n=md.length,cls=n===1?'n1':n===2?'n2':n===3?'n3':'n4';
+  // in the 4-column layout, stretch the last tile so the grid ends in a full row
+  let lastSpan=1;
+  if(n>=4){const s=n-1;if(s<=4){if(s%2)lastSpan=2}else{const rem=(s-4)%4;if(rem)lastSpan=5-rem}}
+  return `<div class="gal ${cls}">${md.map((f,k)=>{
     let inner;
     if(ytId(f))inner=`<img src="https://i.ytimg.com/vi/${esc(ytId(f))}/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span>`;
     else if(isVid(f))inner=`<video src="${esc(src(f))}#t=0.5" muted playsinline preload="metadata"></video><span class="play"></span>`;
     else inner=`<img src="${esc(src(f))}" alt="" loading="lazy">`;
-    const more=k===show-1&&n>show?`<span class="more">+${n-show}</span>`:'';
-    return `<button class="tile" data-post="${esc(p.id)}" data-i="${k}" aria-label="Open ${isVid(f)||ytId(f)?'video':'photo'} ${k+1} of ${n}">${inner}${more}</button>`;
+    const span=k===n-1&&lastSpan>1&&k>0?` style="grid-column:span ${lastSpan};aspect-ratio:${lastSpan}/1"`:'';
+    return `<button class="tile" data-post="${esc(p.id)}" data-i="${k}"${span} aria-label="Open ${isVid(f)||ytId(f)?'video':'photo'} ${k+1} of ${n}">${inner}</button>`;
   }).join('')}</div>`;
 }
 function postHTML(p,inSheet){
