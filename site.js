@@ -51,7 +51,9 @@ function render(){
   if(!shown.length){$('feed').innerHTML=`<p class="empty">${filter!=='All'?'No posts for this project yet.':'No posts yet. Check back soon.'}</p>`;return}
   $('feed').innerHTML=shown.map(p=>{
     const md=p.media||[];
-    const gal=md.length?`<div class="gal"><div class="track">${md.map(f=>`<div class="slide">${media(f)}</div>`).join('')}</div>${md.length>1?`<button class="nav l" data-d="-1" aria-label="Previous">‹</button><button class="nav r" data-d="1" aria-label="Next">›</button><span class="count">${md.length} items</span>`:''}</div>`:'';
+    const wide=md.map((f,k)=>k===0||isVid(f)||!!ytId(f)),small=wide.map((w,k)=>w?-1:k).filter(k=>k>=0);
+    if(small.length%2)wide[small[small.length-1]]=true;
+    const gal=md.length?`<div class="gal">${md.map((f,k)=>`<div${wide[k]?' class="wide"':''}>${media(f)}</div>`).join('')}</div>`:'';
     const body=p.text??p.body;
     return `<article class="post" id="post-${esc(p.id)}"><div class="ph"><div class="meta">${projOf(p)?`<span class="tag">${esc(projOf(p))}</span>`:''}<span>${fmt(p.date)}</span></div><h3><a href="#post-${esc(p.id)}">${esc(p.title)}</a></h3></div>${gal}${body?`<div class="txt">${esc(body)}</div>`:'<div style="height:18px"></div>'}</article>`;
   }).join('');
@@ -68,7 +70,9 @@ function renderLinks(){
 
 $('pgrid').addEventListener('click',e=>{const b=e.target.closest('[data-proj]');if(b){filter=b.dataset.proj;render();$('log').scrollIntoView()}});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){filter=b.dataset.t;render()}});
-$('feed').addEventListener('click',e=>{const n=e.target.closest('.nav');if(n){const tr=n.parentElement.querySelector('.track');tr.scrollBy({left:tr.clientWidth*(+n.dataset.d),behavior:'smooth'})}});
+$('feed').addEventListener('click',e=>{const im=e.target.closest('.gal img');if(im){$('lb').querySelector('img').src=im.src;$('lb').classList.add('on')}});
+$('lb').addEventListener('click',()=>{$('lb').classList.remove('on');$('lb').querySelector('img').removeAttribute('src')});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').classList.remove('on')});
 
 Promise.all([
   fetch('site.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({})),
