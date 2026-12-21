@@ -154,8 +154,8 @@ $('lb').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTou
 
 // ---------- load ----------
 Promise.all([
-  fetch('site.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({})),
-  fetch('posts.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null)
+  fetch('site.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).catch(()=>({})),
+  fetch('posts.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).catch(()=>null)
 ]).then(([s,p])=>{
   S=Object.assign(S,s||{});
   if(!S.contact||typeof S.contact!=='object')S.contact={};
