@@ -75,6 +75,15 @@
    ]
   },
   {
+   "title": "F-22 foam RC jet",
+   "image": "media/f22-4.jpg",
+   "description": "A foam-board F-22 Raptor RC model, built and flown at the Birla Gliding Club.",
+   "tags": [
+    "Fixed-wing",
+    "Scratch build"
+   ]
+  },
+  {
    "title": "ESP32-S3 RC flight controller",
    "image": "media/esp32fc-1.jpg",
    "description": "A fly-by-wire flight computer for fixed-wing RC aircraft. A Waveshare ESP32-S3 Zero reads a BetaFPV ELRS receiver over CRSF and an MPU6050 IMU, runs real-time attitude estimation and drives the servos and brushless ESC in three modes: Manual, Self-Level and Rate/Attitude Hold.",
@@ -82,15 +91,6 @@
     "ELRS",
     "IMU",
     "ESP32-S3"
-   ]
-  },
-  {
-   "title": "F-22 foam RC jet",
-   "image": "media/f22-4.jpg",
-   "description": "A foam-board F-22 Raptor RC model, built and flown at the Birla Gliding Club.",
-   "tags": [
-    "Fixed-wing",
-    "Scratch build"
    ]
   },
   {
