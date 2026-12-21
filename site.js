@@ -33,6 +33,8 @@ function applySite(){
   const c=S.colors||{},r=document.documentElement.style;
   if(hex(c.main)){r.setProperty('--accent',c.main);r.setProperty('--on-accent',lum(c.main)>.42?'#0e1116':'#ffffff')}
   if(hex(c.second))r.setProperty('--soft',c.second);
+  if(hex(c.third)){r.setProperty('--hi',c.third);r.setProperty('--on-hi',lum(c.third)>.42?'#0e1116':'#ffffff')}
+  if(hex(c.dark))r.setProperty('--ink',c.dark);
   const cv=S.contact&&/^https:\/\//.test(S.contact.resume||'')?S.contact.resume:'';
   if(cv){$('navResume').href=cv;$('navResume').hidden=false}
 }

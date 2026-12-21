@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f6f7f6;--ink:#0b0b0b;--mut:#5a5f5c;--em:#00a86b;--pk:#ffd6e0;--line:#0b0b0b;--card:#fff;--bad:#c62828}
+:root{color-scheme:light;--bg:#f6f7f6;--ink:#0b0b0b;--mut:#5a5f5c;--em:#2ec4b6;--pk:#e8e6d9;--line:#0b0b0b;--card:#fff;--bad:#c62828}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif}
 h1,h2,h3{font-weight:800;line-height:1.1;margin:0}
@@ -181,10 +181,12 @@ ol.steps{padding-left:20px}ol.steps li{margin:6px 0}
     <label>Ready-made schemes</label>
     <div class="swatches" id="presets"></div>
     <div class="row">
-      <div><label for="col_main">Accent colour (buttons, highlights, contact band)</label><div class="colorrow"><input type="color" id="col_main"><input type="text" id="col_main_t" maxlength="7"></div></div>
+      <div><label for="col_main">Main colour (buttons, Contact band, selected filter)</label><div class="colorrow"><input type="color" id="col_main"><input type="text" id="col_main_t" maxlength="7"></div></div>
+      <div><label for="col_third">Highlight colour (big button, dots, lines, project tags)</label><div class="colorrow"><input type="color" id="col_third"><input type="text" id="col_third_t" maxlength="7"></div></div>
       <div><label for="col_second">Background tint (Projects section, tags)</label><div class="colorrow"><input type="color" id="col_second"><input type="text" id="col_second_t" maxlength="7"></div></div>
+      <div><label for="col_dark">Dark colour (top menu, footer, photo shading)</label><div class="colorrow"><input type="color" id="col_dark"><input type="text" id="col_dark_t" maxlength="7"></div></div>
     </div>
-    <div class="preview" id="preview"><div class="h">Your headline</div><div class="b"><span class="btn" id="pv1">Button</span><span class="btn" id="pv2" style="background:#fff">Tag</span></div></div>
+    <div class="preview" id="preview"><div class="h" id="pvNav" style="font-size:15px;padding:12px 18px">● Your name</div><div class="h" id="pvHero">Your headline <span class="btn" id="pvHi" style="font-size:14px;margin-left:10px">See projects →</span></div><div class="b"><span class="btn" id="pv1">Main button</span><span class="btn" id="pv2" style="background:#fff">Tag</span></div></div>
     <p class="hint">Pick a light, soft colour for the background tint so text stays readable. Dark mode is adjusted automatically.</p>
     <div class="acts2"><button class="pri" type="submit" id="col_save">Save colours</button></div>
   </form>
@@ -437,20 +439,32 @@ $('profForm').onsubmit=async e=>{
 };
 
 // ---------- COLOURS ----------
-const PRESETS=[['Aerospace orange','#ff4f00','#eef1f4'],['Green & pink','#00a86b','#ffd6e0'],['Blue & sky','#1d4ed8','#dbeafe'],['Orange & sand','#f97316','#fde7c8'],['Purple & lilac','#7c3aed','#ede4ff'],['Red & grey','#dc2626','#ececec'],['Teal & mint','#0d9488','#d5f5ef'],['Yellow & black','#facc15','#f3f3f3'],['Navy & ice','#1e3a8a','#e0f2fe']];
+const PRESETS=[
+ ['Military olive & turquoise','#556b2f','#e8e6d9','#2ec4b6','#161a12'],
+ ['Desert khaki & teal','#7a6a3a','#efe9d8','#1aa39a','#1d1a12'],
+ ['Ranger green & jade','#3f5b3a','#e4eadf','#3fd1b0','#10160f'],
+ ['Navy & ice','#1e3a8a','#e0f2fe','#38bdf8','#0b1220'],
+ ['Aerospace orange','#ff4f00','#eef1f4','#ff4f00','#0e1116'],
+ ['Green & pink','#00a86b','#ffd6e0','#00a86b','#0e1116'],
+ ['Purple & lilac','#7c3aed','#ede4ff','#a78bfa','#120d1f'],
+ ['Graphite & yellow','#3a3f47','#eeeeee','#facc15','#121417']];
+const CK=['main','second','third','dark'];
 const okHex=c=>/^#[0-9a-f]{6}$/i.test(c);
+function onCol(c){const n=parseInt(c.slice(1),16);return (0.2126*(n>>16)+0.7152*((n>>8)&255)+0.0722*(n&255))/255<0.55?'#fff':'#0e1116'}
 function setCol(which,v){if(!okHex(v))return;$('col_'+which).value=v;$('col_'+which+'_t').value=v;preview()}
-function onCol(c){const n=parseInt(c.slice(1),16);return (0.2126*(n>>16)+0.7152*((n>>8)&255)+0.0722*(n&255))/255<0.5?'#fff':'#04140d'}
-function preview(){const m=$('col_main').value,s=$('col_second').value;$('preview').querySelector('.h').style.background=m;$('preview').querySelector('.h').style.color=onCol(m);$('pv1').style.color=onCol(m);$('preview').querySelector('.b').style.background=s;$('pv1').style.background=m}
+function preview(){const m=$('col_main').value,s=$('col_second').value,t=$('col_third').value,d=$('col_dark').value;
+  $('pvNav').style.background=d;$('pvNav').style.color='#fff';$('pvHero').style.background=`linear-gradient(90deg,${d},${d}cc)`;$('pvHero').style.color='#fff';
+  $('pvHi').style.background=t;$('pvHi').style.color=onCol(t);$('pvHi').style.borderColor=t;
+  $('preview').querySelector('.b').style.background=s;$('pv1').style.background=m;$('pv1').style.color=onCol(m);$('pv1').style.borderColor=m}
 function fillColours(){
-  $('presets').innerHTML=PRESETS.map(([n,a,b],i)=>`<button type="button" class="sw" data-p="${i}"><i style="background:${a}"></i><i style="background:${b}"></i>${esc(n)}</button>`).join('');
-  setCol('main',S.colors.main||'#ff4f00');setCol('second',S.colors.second||'#eef1f4');
+  $('presets').innerHTML=PRESETS.map(([n,...c],i)=>`<button type="button" class="sw" data-p="${i}">${[c[0],c[2],c[1],c[3]].map(x=>`<i style="background:${x}"></i>`).join('')}${esc(n)}</button>`).join('');
+  const d=PRESETS[0];setCol('main',S.colors.main||d[1]);setCol('second',S.colors.second||d[2]);setCol('third',S.colors.third||S.colors.main||d[3]);setCol('dark',S.colors.dark||'#0e1116');
 }
-$('presets').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PRESETS[+b.dataset.p];setCol('main',p[1]);setCol('second',p[2])};
-for(const w of ['main','second']){$('col_'+w).oninput=()=>setCol(w,$('col_'+w).value);$('col_'+w+'_t').oninput=()=>{const v=$('col_'+w+'_t').value.trim();if(okHex(v))setCol(w,v)}}
+$('presets').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PRESETS[+b.dataset.p];CK.forEach((k,i)=>setCol(k,p[i+1]))};
+for(const w of CK){$('col_'+w).oninput=()=>setCol(w,$('col_'+w).value);$('col_'+w+'_t').oninput=()=>{const v=$('col_'+w+'_t').value.trim();if(okHex(v))setCol(w,v)}}
 $('colForm').onsubmit=async e=>{
   e.preventDefault();const old={...S.colors};
-  S.colors={main:$('col_main').value,second:$('col_second').value};
+  S.colors={main:$('col_main').value,second:$('col_second').value,third:$('col_third').value,dark:$('col_dark').value};
   const btn=$('col_save');btn.disabled=true;
   try{toast('Saving…',false,0);await saveSite('Update colours');toast('Saved! Your site updates in 1–2 minutes.')}
   catch(err){S.colors=old;toast(err.message,true)}finally{btn.disabled=false}

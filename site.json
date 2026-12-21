@@ -46,8 +46,10 @@
   "resume": ""
  },
  "colors": {
-  "main": "#ff4f00",
-  "second": "#eef1f4"
+  "main": "#556b2f",
+  "second": "#e8e6d9",
+  "third": "#2ec4b6",
+  "dark": "#161a12"
  },
  "footer": "© Yash Chokhani · Electrical and Electronics Engineering, BITS Pilani",
  "projects": [
