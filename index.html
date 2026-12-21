@@ -193,6 +193,30 @@ footer a{color:#fff;text-decoration:none}
   <p id="contactLead">Open to internships and roles in avionics, flight controls and embedded systems.</p>
   <div class="links" id="links"></div>
 </div></section>
+
+<style>
+.cvsec{border-top:1px solid var(--line)}
+.cvgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cvside{position:sticky;top:96px}
+.cvgrid .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.cvgrid .btn{color:var(--fg)}
+.cvgrid .btn.fill{color:var(--on-accent)}
+.cvframe{width:100%;aspect-ratio:210/297;border:1px solid var(--line);border-radius:var(--r);background:#fff;overflow:hidden}
+.cvframe object{width:100%;height:100%;display:block}
+.cvframe p{padding:24px;color:#333}
+@media(max-width:820px){.cvgrid{grid-template-columns:1fr}.cvside{position:static}.cvframe{display:none}}
+</style>
+<section class="sec cvsec" id="resume"><div class="wrap cvgrid">
+  <div class="cvside">
+    <div class="sec-h" style="margin-bottom:0"><h2>Resume</h2></div>
+    <p style="color:var(--mut);margin:16px 0 0;max-width:40ch">One page: education, DRDO internship, flight-control and UAV projects, skills and achievements.</p>
+    <div class="cta">
+      <a class="btn fill" href="Yash_Chokhani_Resume.pdf" target="_blank" rel="noopener">View resume ↗</a>
+      <a class="btn" href="Yash_Chokhani_Resume.pdf" download>Download PDF</a>
+    </div>
+  </div>
+  <div class="cvframe"><object data="Yash_Chokhani_Resume.pdf#view=FitH&amp;toolbar=0" type="application/pdf" aria-label="Resume preview"><p>Preview not available. <a href="Yash_Chokhani_Resume.pdf">Open the PDF</a>.</p></object></div>
+</div></section>
 <footer><div class="wrap"><span id="foot">© Yash Chokhani</span><a href="#top">Back to top ↑</a></div></footer>
 
 <style>
