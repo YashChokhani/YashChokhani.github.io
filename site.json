@@ -93,16 +93,6 @@
    ]
   },
   {
-   "title": "ESP32-S3 RC flight controller",
-   "image": "media/esp32fc-1.jpg",
-   "description": "A fly-by-wire flight computer for fixed-wing RC aircraft. A Waveshare ESP32-S3 Zero reads a BetaFPV ELRS receiver over CRSF and an MPU6050 IMU, runs real-time attitude estimation and drives the servos and brushless ESC in three modes: Manual, Self-Level and Rate/Attitude Hold.",
-   "tags": [
-    "ELRS",
-    "IMU",
-    "ESP32-S3"
-   ]
-  },
-  {
    "title": "F450 custom flight controller",
    "image": "media/f450-2.jpg",
    "description": "A flight controller built from scratch for an F450 quadcopter: an STM32 Black Pill with an IMU and an OLED display, hand-wired on perfboard, then test-flown on the F450 frame.",
@@ -110,6 +100,16 @@
     "STM32",
     "IMU",
     "Quadcopter"
+   ]
+  },
+  {
+   "title": "ESP32-S3 RC flight controller",
+   "image": "media/esp32fc-1.jpg",
+   "description": "A fly-by-wire flight computer for fixed-wing RC aircraft. A Waveshare ESP32-S3 Zero reads a BetaFPV ELRS receiver over CRSF and an MPU6050 IMU, runs real-time attitude estimation and drives the servos and brushless ESC in three modes: Manual, Self-Level and Rate/Attitude Hold.",
+   "tags": [
+    "ELRS",
+    "IMU",
+    "ESP32-S3"
    ]
   },
   {
