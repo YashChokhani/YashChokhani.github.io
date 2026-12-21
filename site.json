@@ -95,21 +95,21 @@
    ]
   },
   {
-   "title": "Green foam RC plane",
-   "image": "media/plane-1.jpg",
-   "description": "A hand-launch foam glider converted to RC with twin coreless motors on the wing and servos for the ailerons and elevator.",
-   "tags": [
-    "Fixed-wing",
-    "Coreless"
-   ]
-  },
-  {
    "title": "F-22 foam RC jet",
    "image": "media/f22-4.jpg",
    "description": "A foam-board F-22 Raptor RC model, built and flown at the Birla Gliding Club.",
    "tags": [
     "Fixed-wing",
     "Scratch build"
+   ]
+  },
+  {
+   "title": "Green foam RC plane",
+   "image": "media/plane-1.jpg",
+   "description": "A hand-launch foam glider converted to RC with twin coreless motors on the wing and servos for the ailerons and elevator.",
+   "tags": [
+    "Fixed-wing",
+    "Coreless"
    ]
   },
   {
