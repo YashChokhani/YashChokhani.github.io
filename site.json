@@ -56,7 +56,7 @@
   {
    "title": "Drone charging station",
    "image": "media/charging-5.jpg",
-   "description": "A landing-pad charging station for drones: SMPS and buck converters, relay switching, and LCD and watt-meter readouts of voltage and current.",
+   "description": "Intelligent Autonomous Drone Charging Platform, with Prof. Vinay Chamola. A modular charging platform for sustained UAV swarm missions: low-battery drones return to charge while the rest of the swarm holds formation. Docking and charging adapt to different drone sizes and 3S/4S LiPo packs, with onboard cell balancing.",
    "tags": [
     "Power electronics",
     "ESP32",
@@ -76,7 +76,7 @@
   {
    "title": "ESP32-S3 RC flight controller",
    "image": "media/esp32fc-1.jpg",
-   "description": "A tiny flight controller on an ESP32-S3 Zero that reads an ELRS receiver over CRSF and drives servos and an ESC for RC planes.",
+   "description": "A fly-by-wire flight computer for fixed-wing RC aircraft. A Waveshare ESP32-S3 Zero reads a BetaFPV ELRS receiver over CRSF and an MPU6050 IMU, runs real-time attitude estimation and drives the servos and brushless ESC in three modes: Manual, Self-Level and Rate/Attitude Hold.",
    "tags": [
     "ELRS",
     "IMU",
@@ -104,7 +104,7 @@
   {
    "title": "Gimbal flight stick",
    "image": "media/stick-cover.jpg",
-   "description": "A heavy-duty gimbal joystick on 20x20 extrusion for flight sims, also feeding a RadioMaster Pocket as a PPM trainer input.",
+   "description": "A fighter-jet-style flight stick on an ESP32-S3: a precision 2-axis gimbal with filtered, calibrated sensing and hardware-timed 8-channel PPM output, plus a Wi-Fi page for calibration and trim. Instructor and student can share one RC trainer link, with a one-switch master override and an emergency throttle kill either pilot can trigger.",
    "tags": [
     "HID",
     "ESP32-S3"
@@ -117,6 +117,16 @@
    "tags": [
     "Thermal",
     "Power"
+   ]
+  },
+  {
+   "title": "Water alarm",
+   "image": "media/wateralarm-1.jpg",
+   "description": "An ESP32 alarm clock with a real-time clock module, an OLED display showing the time and alarm, a buzzer and relay outputs that switch on when the alarm goes off.",
+   "tags": [
+    "ESP32",
+    "RTC",
+    "Relays"
    ]
   },
   {

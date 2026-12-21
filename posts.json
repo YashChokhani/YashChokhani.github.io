@@ -4,11 +4,15 @@
   "title": "ESP32-S3 flight controller board",
   "project": "ESP32-S3 RC flight controller",
   "date": "2026-12-14",
-  "text": "Packed the ESP32-S3 Zero onto a small hand-wired perfboard with header pins for servo and ESC outputs, reading the ELRS receiver over CRSF.",
+  "text": "The flight computer packed onto a small hand-wired perfboard: a Waveshare ESP32-S3 Zero reading the ELRS receiver over CRSF, with header pins for the servo and ESC outputs. Bench-tested with the RadioMaster and the green foam plane.",
   "media": [
    "esp32fc-1.jpg",
    "esp32fc-2.jpg",
-   "esp32fc-v1.mp4"
+   "esp32fc-v1.mp4",
+   "esp32fc-4.jpg",
+   "esp32fc-3.jpg",
+   "esp32fc-5.jpg",
+   "esp32fc-6.jpg"
   ]
  },
  {
@@ -67,6 +71,7 @@
   "media": [
    "drone3d-5.jpg",
    "drone3d-1.jpg",
+   "drone3d-7.jpg",
    "drone3d-2.jpg",
    "drone3d-3.jpg",
    "drone3d-4.jpg",
@@ -102,6 +107,20 @@
    "f22-3.jpg",
    "f22-v1.mp4",
    "f22-v2.mp4"
+  ]
+ },
+ {
+  "id": "water-alarm",
+  "title": "Water alarm",
+  "project": "Water alarm",
+  "date": "2025-11-21",
+  "text": "The alarm on its board: ESP32, real-time clock, OLED showing the time and alarm, relays and a buzzer. Videos of it going off.",
+  "media": [
+   "wateralarm-1.jpg",
+   "wateralarm-v1.mp4",
+   "wateralarm-v2.mp4",
+   "wateralarm-2.jpg",
+   "wateralarm-3.jpg"
   ]
  }
 ]
