@@ -181,11 +181,11 @@ ol.steps{padding-left:20px}ol.steps li{margin:6px 0}
     <label>Ready-made schemes</label>
     <div class="swatches" id="presets"></div>
     <div class="row">
-      <div><label for="col_main">Main colour (top band, buttons)</label><div class="colorrow"><input type="color" id="col_main"><input type="text" id="col_main_t" maxlength="7"></div></div>
-      <div><label for="col_second">Second colour (Projects band, tags)</label><div class="colorrow"><input type="color" id="col_second"><input type="text" id="col_second_t" maxlength="7"></div></div>
+      <div><label for="col_main">Accent colour (buttons, highlights, contact band)</label><div class="colorrow"><input type="color" id="col_main"><input type="text" id="col_main_t" maxlength="7"></div></div>
+      <div><label for="col_second">Background tint (Projects section, tags)</label><div class="colorrow"><input type="color" id="col_second"><input type="text" id="col_second_t" maxlength="7"></div></div>
     </div>
     <div class="preview" id="preview"><div class="h">Your headline</div><div class="b"><span class="btn" id="pv1">Button</span><span class="btn" id="pv2" style="background:#fff">Tag</span></div></div>
-    <p class="hint">Pick light, soft colours for the second colour so text stays readable. Dark mode is adjusted automatically.</p>
+    <p class="hint">Pick a light, soft colour for the background tint so text stays readable. Dark mode is adjusted automatically.</p>
     <div class="acts2"><button class="pri" type="submit" id="col_save">Save colours</button></div>
   </form>
 </section>
@@ -437,14 +437,14 @@ $('profForm').onsubmit=async e=>{
 };
 
 // ---------- COLOURS ----------
-const PRESETS=[['Green & pink','#00a86b','#ffd6e0'],['Blue & sky','#1d4ed8','#dbeafe'],['Orange & sand','#f97316','#fde7c8'],['Purple & lilac','#7c3aed','#ede4ff'],['Red & grey','#dc2626','#ececec'],['Teal & mint','#0d9488','#d5f5ef'],['Yellow & black','#facc15','#f3f3f3'],['Navy & ice','#1e3a8a','#e0f2fe']];
+const PRESETS=[['Aerospace orange','#ff4f00','#eef1f4'],['Green & pink','#00a86b','#ffd6e0'],['Blue & sky','#1d4ed8','#dbeafe'],['Orange & sand','#f97316','#fde7c8'],['Purple & lilac','#7c3aed','#ede4ff'],['Red & grey','#dc2626','#ececec'],['Teal & mint','#0d9488','#d5f5ef'],['Yellow & black','#facc15','#f3f3f3'],['Navy & ice','#1e3a8a','#e0f2fe']];
 const okHex=c=>/^#[0-9a-f]{6}$/i.test(c);
 function setCol(which,v){if(!okHex(v))return;$('col_'+which).value=v;$('col_'+which+'_t').value=v;preview()}
 function onCol(c){const n=parseInt(c.slice(1),16);return (0.2126*(n>>16)+0.7152*((n>>8)&255)+0.0722*(n&255))/255<0.5?'#fff':'#04140d'}
 function preview(){const m=$('col_main').value,s=$('col_second').value;$('preview').querySelector('.h').style.background=m;$('preview').querySelector('.h').style.color=onCol(m);$('pv1').style.color=onCol(m);$('preview').querySelector('.b').style.background=s;$('pv1').style.background=m}
 function fillColours(){
   $('presets').innerHTML=PRESETS.map(([n,a,b],i)=>`<button type="button" class="sw" data-p="${i}"><i style="background:${a}"></i><i style="background:${b}"></i>${esc(n)}</button>`).join('');
-  setCol('main',S.colors.main||'#00a86b');setCol('second',S.colors.second||'#ffd6e0');
+  setCol('main',S.colors.main||'#ff4f00');setCol('second',S.colors.second||'#eef1f4');
 }
 $('presets').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PRESETS[+b.dataset.p];setCol('main',p[1]);setCol('second',p[2])};
 for(const w of ['main','second']){$('col_'+w).oninput=()=>setCol(w,$('col_'+w).value);$('col_'+w+'_t').oninput=()=>{const v=$('col_'+w+'_t').value.trim();if(okHex(v))setCol(w,v)}}
