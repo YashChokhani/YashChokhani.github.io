@@ -180,15 +180,6 @@
    ]
   },
   {
-   "title": "Ducted EDF",
-   "image": "",
-   "description": "In progress: a 3D-printed ducted fan on a D1804 2480KV motor with a 5-blade prop and rear stator fins to cancel torque.",
-   "tags": [
-    "Propulsion",
-    "3D printing"
-   ]
-  },
-  {
    "title": "Coreless thrust stand and brushed ESC",
    "image": "",
    "description": "In progress: a thrust stand for 716 to 8520 coreless motors, and a DIY brushed ESC on my own PCB.",
