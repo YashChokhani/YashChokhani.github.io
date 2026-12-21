@@ -94,15 +94,6 @@
    ]
   },
   {
-   "title": "Green foam RC plane",
-   "image": "media/plane-1.jpg",
-   "description": "A hand-launch foam glider converted to RC with twin coreless motors on the wing and servos for the ailerons and elevator.",
-   "tags": [
-    "Fixed-wing",
-    "Coreless"
-   ]
-  },
-  {
    "title": "F450 custom flight controller",
    "image": "media/f450-2.jpg",
    "description": "A flight controller built from scratch for an F450 quadcopter: an STM32 Black Pill with an IMU and an OLED display, hand-wired on perfboard, then test-flown on the F450 frame.",
@@ -110,6 +101,15 @@
     "STM32",
     "IMU",
     "Quadcopter"
+   ]
+  },
+  {
+   "title": "Green foam RC plane",
+   "image": "media/plane-1.jpg",
+   "description": "A hand-launch foam glider converted to RC with twin coreless motors on the wing and servos for the ailerons and elevator.",
+   "tags": [
+    "Fixed-wing",
+    "Coreless"
    ]
   },
   {
