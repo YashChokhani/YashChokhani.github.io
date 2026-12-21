@@ -74,6 +74,15 @@
    ]
   },
   {
+   "title": "Green foam RC plane",
+   "image": "media/plane-1.jpg",
+   "description": "A hand-launch foam glider converted to RC with twin coreless motors on the wing and servos for the ailerons and elevator.",
+   "tags": [
+    "Fixed-wing",
+    "Coreless"
+   ]
+  },
+  {
    "title": "3D-printed micro quadcopter",
    "image": "media/drone3d-5.jpg",
    "description": "A micro quad on a 3D-printed frame with built-in prop guards, coreless motors, and a flight controller I hand-wired on perfboard.",
@@ -81,15 +90,6 @@
     "Drones",
     "3D printing",
     "Embedded"
-   ]
-  },
-  {
-   "title": "Green foam RC plane",
-   "image": "media/plane-1.jpg",
-   "description": "A hand-launch foam glider converted to RC with twin coreless motors on the wing and servos for the ailerons and elevator.",
-   "tags": [
-    "Fixed-wing",
-    "Coreless"
    ]
   },
   {
