@@ -57,7 +57,7 @@
   {
    "title": "Drone charging station",
    "image": "media/charging-5.jpg",
-   "description": "Intelligent Autonomous Drone Charging Platform. A modular charging platform for sustained UAV swarm missions: low-battery drones return to charge while the rest of the swarm holds formation. Docking and charging adapt to different drone sizes and 3S/4S LiPo packs, with onboard cell balancing.",
+   "description": "Intelligent Autonomous Drone Charging Platform, with Prof. Vinay Chamola. A modular charging platform for sustained UAV swarm missions: low-battery drones return to charge while the rest of the swarm holds formation. Docking and charging adapt to different drone sizes and 3S/4S LiPo packs, with onboard cell balancing.",
    "tags": [
     "Power electronics",
     "ESP32",
