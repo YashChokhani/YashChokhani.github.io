@@ -189,5 +189,21 @@
     "PCB"
    ]
   }
+ ],
+ "awards": [
+  {
+   "title": "First Rank, SIRE Research Awards for Undergraduate Students",
+   "org": "School of Interdisciplinary Research and Entrepreneurship (SIRE), BITS Pilani",
+   "date": "28 March 2026",
+   "detail": "Best Presenter and Researcher among the SPARKLE, SOLVE and AKS-DTRF awardees, with INR 2 lakh in research funding. Awarded to Yash Chokhani and Team.",
+   "image": "media/award-sire.jpg"
+  },
+  {
+   "title": "Educator & Trainer, Yodha Dronathon Workshop",
+   "org": "BET TATC Skill Fest 2026, Birla Education Trust Technology & Art Training Centre, Pilani",
+   "date": "2026",
+   "detail": "Recognised for running hands-on drone-building workshops for school students, and for repairing and restoring BET's drones.",
+   "image": "media/award-bet.jpg"
+  }
  ]
 }

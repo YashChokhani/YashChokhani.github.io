@@ -56,6 +56,14 @@ function renderProjects(){
 }
 $('pgrid').addEventListener('click',e=>{const b=e.target.closest('[data-proj]');if(b)location.hash='project-'+slug(b.dataset.proj)});
 
+// ---------- awards ----------
+function renderAwards(){
+  const A=(S.awards||[]).filter(a=>a&&a.title);
+  $('awards').hidden=!A.length;$('navAwards').hidden=!A.length;
+  $('agrid').innerHTML=A.map((a,i)=>{const img=safeUrl(a.image);return `<article class="aw">${img?`<button data-award="${i}" aria-label="View photo: ${esc(a.title)}"><img src="${esc(img)}" alt="" loading="lazy"></button>`:'<div></div>'}<div>${a.date?`<p class="when">${esc(a.date)}</p>`:''}<h3>${esc(a.title)}</h3>${a.org?`<p class="org">${esc(a.org)}</p>`:''}${a.detail?`<p class="d">${esc(a.detail)}</p>`:''}</div></article>`}).join('');
+}
+$('agrid').addEventListener('click',e=>{const b=e.target.closest('[data-award]');if(!b)return;const A=(S.awards||[]).filter(a=>a&&a.title);const imgs=A.filter(a=>safeUrl(a.image));const a=A[+b.dataset.award];openLB({media:imgs.map(x=>x.image),title:'Awards'},imgs.indexOf(a))});
+
 // ---------- gallery ----------
 function gallery(p){
   const md=p.media||[];if(!md.length)return '';
@@ -165,7 +173,7 @@ Promise.all([
   if(!S.contact||typeof S.contact!=='object')S.contact={};
   for(const k of ['email','linkedin','github','instagram','youtube','resume'])if(s&&s[k]&&!S.contact[k])S.contact[k]=s[k];
   posts=(Array.isArray(p)?p:[]).map((x,i)=>({...x,id:x.id||String(i)})).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
-  applySite();renderLinks();renderProjects();renderStats();
+  applySite();renderLinks();renderAwards();renderProjects();renderStats();
   if(p===null)$('feed').innerHTML='<p class="empty">Could not load posts.json. Check it for a missing comma or quote.</p>';else renderLog();
   route();
 });

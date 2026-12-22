@@ -101,6 +101,7 @@ ol.steps{padding-left:20px}ol.steps li{margin:6px 0}
   <div class="tabs" role="tablist">
     <button role="tab" data-tab="posts" aria-selected="true">Posts</button>
     <button role="tab" data-tab="projects" aria-selected="false">Projects</button>
+    <button role="tab" data-tab="awards" aria-selected="false">Awards</button>
     <button role="tab" data-tab="profile" aria-selected="false">Profile</button>
     <button role="tab" data-tab="colours" aria-selected="false">Colours</button>
   </div>
@@ -144,6 +145,26 @@ ol.steps{padding-left:20px}ol.steps li{margin:6px 0}
       <label for="j_tags">Tags (separate with commas)</label><input type="text" id="j_tags" placeholder="Drones, 3D printing, Embedded">
       <label>Cover photo</label><div id="j_img"></div>
       <div class="acts2"><button class="pri" type="submit" id="j_save">Save project</button><button type="button" id="j_cancel">Cancel</button></div>
+    </form>
+  </div>
+
+  <!-- AWARDS -->
+  <div data-panel="awards" hidden>
+    <div class="card" id="awList">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>Awards</h2><button class="pri" id="newAw">+ New award</button></div>
+      <p class="hint">Shown in this order in the Awards section. Use ↑ ↓ to reorder.</p>
+      <div class="list" id="aws" style="margin-top:12px"></div>
+    </div>
+    <form class="card" id="awForm" hidden>
+      <h2 id="afTitle">New award</h2>
+      <label for="a_title">Award</label><input type="text" id="a_title" required maxlength="140" placeholder="First Rank, SIRE Research Awards">
+      <div class="row">
+        <div><label for="a_org">Given by</label><input type="text" id="a_org" maxlength="200"></div>
+        <div><label for="a_date">Date (any format)</label><input type="text" id="a_date" maxlength="40" placeholder="28 March 2026"></div>
+      </div>
+      <label for="a_detail">Details</label><textarea id="a_detail" maxlength="600" style="min-height:90px"></textarea>
+      <label>Photo (certificate, plaque or event)</label><div id="a_img"></div>
+      <div class="acts2"><button class="pri" type="submit" id="a_save">Save award</button><button type="button" id="a_cancel">Cancel</button></div>
     </form>
   </div>
 
@@ -292,7 +313,7 @@ async function signIn(t,o,r,keep){
     await loadMedia();
     store.set('gh_tok',t,keep);store.set('gh_repo',o+'/'+r,keep);
     $('login').hidden=true;$('app').hidden=false;$('logout').hidden=false;
-    renderPosts();renderProjs();fillProfile();fillColours();
+    renderPosts();renderProjs();renderAws();fillProfile();fillColours();
   }catch(e){$('loginMsg').textContent=e.message;TOKEN='';}
   finally{$('signin').disabled=false}
 }
@@ -428,6 +449,42 @@ $('projForm').onsubmit=async e=>{
   finally{btn.disabled=false}
 };
 
+
+// ---------- AWARDS ----------
+let editingAw=null,aImg='';
+function renderAws(){
+  S.awards=S.awards||[];
+  $('aws').innerHTML=S.awards.map((w,i)=>`<div class="item">${w.image?`<img src="${esc(raw(w.image))}" alt="" loading="lazy">`:'<div class="ph">no photo</div>'}<div class="t"><b>${esc(w.title)}</b><span>${esc([w.date,w.org].filter(Boolean).join(' · '))}</span></div><div class="acts"><button class="sm" data-up="${i}" aria-label="Move up">↑</button><button class="sm" data-down="${i}" aria-label="Move down">↓</button><button class="sm" data-edit="${i}">Edit</button><button class="sm del" data-del="${i}">Delete</button></div></div>`).join('')||'<p class="hint">No awards yet.</p>';
+}
+$('aws').onclick=async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.edit!=null){openAw(+b.dataset.edit);return}
+  const old=JSON.parse(JSON.stringify(S.awards));
+  if(b.dataset.up!=null||b.dataset.down!=null){const i=+(b.dataset.up??b.dataset.down),j=i+(b.dataset.up!=null?-1:1);if(j<0||j>=S.awards.length)return;[S.awards[i],S.awards[j]]=[S.awards[j],S.awards[i]];renderAws()}
+  else if(b.dataset.del!=null){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again';setTimeout(()=>{b.dataset.sure='';b.textContent='Delete'},4000);return}S.awards.splice(+b.dataset.del,1);renderAws()}
+  else return;
+  try{toast('Saving…',false,0);await saveSite('Update awards');toast('Saved! Your site updates in 1–2 minutes.')}
+  catch(err){S.awards=old;renderAws();toast(err.message,true)}
+};
+function openAw(i){
+  editingAw=i;const w=i==null?{title:'',org:'',date:'',detail:'',image:''}:S.awards[i];
+  $('afTitle').textContent=i==null?'New award':'Edit award';
+  $('a_title').value=w.title||'';$('a_org').value=w.org||'';$('a_date').value=w.date||'';$('a_detail').value=w.detail||'';
+  aImg=w.image||'';imgPicker($('a_img'),aImg,v=>aImg=v);
+  $('awList').hidden=true;$('awForm').hidden=false;$('a_title').focus();window.scrollTo(0,0);
+}
+$('newAw').onclick=()=>openAw(null);
+$('a_cancel').onclick=()=>{$('awForm').hidden=true;$('awList').hidden=false};
+$('awForm').onsubmit=async e=>{
+  e.preventDefault();const title=$('a_title').value.trim();if(!title){$('a_title').focus();return}
+  const btn=$('a_save');btn.disabled=true;const old=JSON.parse(JSON.stringify(S.awards||[]));
+  try{
+    const w={title,org:$('a_org').value.trim(),date:$('a_date').value.trim(),detail:$('a_detail').value.trim(),image:aImg};
+    S.awards=S.awards||[];if(editingAw==null)S.awards.push(w);else S.awards[editingAw]=w;
+    toast('Saving…',false,0);await saveSite((editingAw==null?'Add':'Update')+' award: '+title);
+    toast('Saved! Your site updates in 1–2 minutes.');$('awForm').hidden=true;$('awList').hidden=false;renderAws();
+  }catch(err){S.awards=old;toast(err.message,true)}finally{btn.disabled=false}
+};
 // ---------- PROFILE ----------
 let fHero='',fPhoto='';
 const CF=['email','bitsEmail','linkedin','github','instagram','youtube','resume'];

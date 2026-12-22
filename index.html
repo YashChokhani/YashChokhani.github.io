@@ -52,12 +52,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .brand i{width:10px;height:10px;border-radius:50%;background:var(--hi);display:block}
 .nav nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .nav nav::-webkit-scrollbar{display:none}
-.nav nav a{text-decoration:none;padding:10px 12px;border-radius:99px;font-size:15px;font-weight:600;white-space:nowrap;opacity:.86}
+.nav nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:99px;font-size:15px;font-weight:600;white-space:nowrap;opacity:.86}
 .nav nav a:hover{opacity:1;background:rgba(255,255,255,.1)}
 .nav nav a.cv{background:var(--hi);color:var(--on-hi);opacity:1}
-@media(max-width:620px){.brand span{display:none}}
+@media(max-width:620px){.brand span{display:none}.brand{margin-right:10px}.nav nav a{padding:9px 9px;font-size:14px}}
 </style>
-<header class="nav"><div class="wrap"><a class="brand" href="#top"><i></i><span id="brand">Yash Chokhani</span></a><nav aria-label="Sections"><a href="#about">About</a><a href="#projects">Projects</a><a href="#log">Build log</a><a href="#contact">Contact</a><a class="cv" id="navResume" href="#" target="_blank" rel="noopener" hidden>Resume</a></nav></div></header>
+<header class="nav"><div class="wrap"><a class="brand" href="#top"><i></i><span id="brand">Yash Chokhani</span></a><nav aria-label="Sections"><a href="#about">About</a><a href="#awards" id="navAwards">Awards</a><a href="#projects">Projects</a><a href="#log">Build log</a><a href="#contact">Contact</a><a class="cv" id="navResume" href="#" target="_blank" rel="noopener" hidden>Resume</a></nav></div></header>
 
 <style>
 .hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;color:#fff;background:var(--ink);overflow:hidden}
@@ -107,6 +107,25 @@ button{font:inherit;color:inherit;cursor:pointer}
 <section class="sec" id="about"><div class="wrap about">
   <div class="me"><img id="aboutPhoto" alt="" hidden><h2>About</h2><p id="meLine"></p></div>
   <div><div class="abtext" id="aboutText"></div><div class="focus" id="focus"></div></div>
+</div></section>
+
+<style>
+#awards{padding-top:0}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:clamp(16px,2vw,24px)}
+.aw{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;position:relative;overflow:hidden}
+.aw::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--hi)}
+.aw button{all:unset;cursor:zoom-in;display:block;border-radius:10px;overflow:hidden;background:var(--ink)}
+.aw button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.aw img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 40%}
+.aw .when{font-size:13px;font-weight:700;color:var(--hi-text);margin:2px 0 8px}
+.aw h3{font-size:20px;line-height:1.15}
+.aw .org{color:var(--mut);font-size:14.5px;margin:8px 0 10px}
+.aw p.d{margin:0;font-size:15.5px}
+@media(max-width:520px){.aw{grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px}.aw h3{font-size:17px}}
+</style>
+<section class="sec" id="awards" hidden><div class="wrap">
+  <div class="sec-h"><h2>Awards</h2><p>Recognition for research, teaching and builds.</p></div>
+  <div class="agrid" id="agrid"></div>
 </div></section>
 
 <style>
