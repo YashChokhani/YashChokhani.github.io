@@ -67,6 +67,22 @@ input[type=color]{width:64px;height:44px;border:2px solid var(--line);padding:2p
 .imgpick img{width:72px;height:72px;object-fit:cover;border:2px solid var(--line)}
 .imgpick select{flex:1;min-width:180px}
 ol.steps{padding-left:20px}ol.steps li{margin:6px 0}
+
+#vedit{position:fixed;inset:0;z-index:40;background:rgba(10,12,10,.7);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:16px}
+#vedit[hidden]{display:none!important}
+#vedit .box{background:#fff;border:2px solid var(--line);max-width:760px;width:100%;padding:18px}
+#vedit h2{font-size:22px;margin-bottom:10px}
+.vwrap{position:relative;background:#000;overflow:hidden;line-height:0}
+.vwrap video{width:100%;max-height:56vh;object-fit:contain;display:block}
+.vframe{position:absolute;inset:0;pointer-events:none}
+#veBox{position:absolute;border:2px solid #2ec4b6;box-shadow:0 0 0 9999px rgba(0,0,0,.55)}
+.vrow{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:10px}
+.vrow input[type=range]{width:100%;accent-color:#2ec4b6}
+.vrow output{font-variant-numeric:tabular-nums;font-size:14px;min-width:54px;text-align:right}
+.vsec{margin-top:16px;padding-top:12px;border-top:2px solid #e5e5e5}
+.vsec h3{font-size:16px}
+.m .ed{position:absolute;top:0;right:0;background:#2ec4b6;font-size:11px;padding:1px 5px;font-weight:700}
+@media(max-width:520px){.vrow{grid-template-columns:82px minmax(0,1fr) auto}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -214,6 +230,25 @@ ol.steps{padding-left:20px}ol.steps li{margin:6px 0}
   </form>
 </section>
 </main>
+<div id="vedit" hidden role="dialog" aria-modal="true" aria-labelledby="veTitle"><div class="box">
+  <h2 id="veTitle">Trim and crop video</h2>
+  <p class="hint">The original file is kept. Your site just plays the part you choose and shows the area inside the box. You can change it or reset it any time.</p>
+  <div class="vwrap" id="veWrap"><video id="veVid" playsinline controls preload="metadata"></video><div class="vframe" id="veFrame"><div id="veBox" hidden></div></div></div>
+  <div class="vsec"><h3>Trim</h3>
+    <div class="vrow"><label for="veS" style="margin:0">Start</label><input type="range" id="veS" min="0" max="1" step="0.1" value="0"><output id="veSo">0:00.0</output></div>
+    <div class="vrow"><label for="veE" style="margin:0">End</label><input type="range" id="veE" min="0" max="1" step="0.1" value="1"><output id="veEo">0:00.0</output></div>
+    <div class="acts2" style="margin-top:10px"><button type="button" class="sm" id="veSetS">Set start to now</button><button type="button" class="sm" id="veSetE">Set end to now</button><button type="button" class="sm" id="vePlayCut">▶ Play trimmed part</button><span class="hint" id="veLen"></span></div>
+  </div>
+  <div class="vsec"><h3>Frame</h3>
+    <div class="vrow"><label for="veA" style="margin:0">Shape</label><select id="veA"><option value="0">Original (no crop)</option><option value="1.7778">Wide 16:9</option><option value="1.3333">Landscape 4:3</option><option value="1">Square 1:1</option><option value="0.8">Portrait 4:5</option><option value="0.5625">Tall 9:16</option></select><span></span></div>
+    <div class="vrow"><label for="veZ" style="margin:0">Zoom</label><input type="range" id="veZ" min="1" max="3" step="0.05" value="1"><output id="veZo">1.0×</output></div>
+    <div class="vrow"><label for="veX" style="margin:0">Left ↔ right</label><input type="range" id="veX" min="0" max="1" step="0.01" value="0.5"><output id="veXo">50%</output></div>
+    <div class="vrow"><label for="veY" style="margin:0">Up ↕ down</label><input type="range" id="veY" min="0" max="1" step="0.01" value="0.5"><output id="veYo">50%</output></div>
+    <p class="hint">The bright box shows what visitors will see. Pick "Original" with zoom 1.0× for no crop.</p>
+  </div>
+  <div class="acts2"><button type="button" class="pri" id="veDone">Done</button><button type="button" id="veReset">Reset to full video</button><button type="button" id="veCancel">Cancel</button></div>
+  <p class="hint">After Done, tap <b>Save post</b> to put the change on your site.</p>
+</div></div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -230,7 +265,12 @@ function b64bytes(bytes){let s='';for(let i=0;i<bytes.length;i+=0x8000)s+=String
 const b64text=t=>b64bytes(new TextEncoder().encode(t));
 function unb64(s){const bin=atob(s.replace(/\s/g,''));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
 const raw=p=>`https://raw.githubusercontent.com/${OWNER}/${REPO}/main/${p.split('/').map(encodeURIComponent).join('/')}`;
-const isVid=f=>/\.(mp4|webm|mov)$/i.test(f);
+const parseM=f=>{const [b,h='']=String(f||'').split('#');const q=new URLSearchParams(h);let s=null,e=null,crop=null;
+  if(q.get('t')){const [x,c]=q.get('t').split(',');s=Math.max(0,+x||0);e=c!=null&&c!==''&&isFinite(+c)?+c:null}
+  if(q.get('crop')){const v=q.get('crop').split(',').map(Number);if(v.length===5&&v.every(n=>isFinite(n)&&n>=0)&&v[2]>0&&v[3]>0&&v[4]>0)crop={x:v[0],y:v[1],w:v[2],h:v[3],ar:v[4]}}
+  return{base:b,start:s,end:e,crop}};
+const fragM=o=>{const p=[];if(o.start>0.05||o.end!=null)p.push('t='+(+(o.start||0)).toFixed(2)+(o.end!=null?','+o.end.toFixed(2):''));if(o.crop)p.push('crop='+[o.crop.x,o.crop.y,o.crop.w,o.crop.h].map(v=>v.toFixed(4)).join(',')+','+o.crop.ar.toFixed(4));return p.length?'#'+p.join('&'):''};
+const isVid=f=>/\.(mp4|webm|mov)$/i.test(parseM(f).base);
 const ytId=u=>(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/.exec(u||'')||[])[1];
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const slug=s=>String(s).toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g,'').trim().replace(/[\s_]+/g,'-').replace(/-+/g,'-').slice(0,40)||'item';
@@ -343,7 +383,7 @@ function imgPicker(host,value,onChange){
 
 // ---------- POSTS ----------
 const sortedPosts=()=>POSTS.map((p,i)=>({p,i})).sort((a,b)=>String(b.p.date||'').localeCompare(String(a.p.date||'')));
-function thumb(f){if(!f)return '<div class="ph">no media</div>';if(ytId(f))return '<div class="ph">YouTube</div>';if(isVid(f))return '<div class="ph">video</div>';return `<img src="${esc(raw('media/'+f))}" alt="" loading="lazy">`}
+function thumb(f){if(!f)return '<div class="ph">no media</div>';if(ytId(f))return '<div class="ph">YouTube</div>';if(isVid(f))return '<div class="ph">video</div>';return `<img src="${esc(raw('media/'+parseM(f).base))}" alt="" loading="lazy">`}
 function renderPosts(){
   $('posts').innerHTML=sortedPosts().map(({p,i})=>`<div class="item">${thumb((p.media||[]).find(f=>!isVid(f)&&!ytId(f))||(p.media||[])[0])}<div class="t"><b>${esc(p.title)}</b><span>${esc(p.date)} · ${esc(p.project||'No project')} · ${(p.media||[]).length} media</span></div><div class="acts"><button class="sm" data-edit="${i}">Edit</button><button class="sm del" data-del="${i}">Delete</button></div></div>`).join('')||'<p class="hint">No posts yet.</p>';
 }
@@ -369,12 +409,15 @@ function openPost(i){
 }
 function drawPM(){
   $('p_media').innerHTML=pm.map((m,k)=>{
-    const src=m.file?m.url:(ytId(m.f)?'':raw('media/'+m.f));
-    const vis=ytId(m.f||'')?`<div class="yt">YouTube<br>${esc(ytId(m.f))}</div>`:(m.file?m.file.type.startsWith('video'):isVid(m.f))?`<video src="${esc(src)}" muted preload="metadata"></video>`:`<img src="${esc(src)}" alt="">`;
-    return `<div class="m">${m.file?'<span class="new">NEW</span>':''}${vis}<div class="bar"><button type="button" data-mv="${k}" data-d="-1" aria-label="Move left">←</button><button type="button" data-rm="${k}" aria-label="Remove">✕</button><button type="button" data-mv="${k}" data-d="1" aria-label="Move right">→</button></div></div>`;
+    const yt=!m.file&&ytId(m.f||''),vid=m.file?(m.file.type.startsWith('video')||/\.(mp4|mov|webm)$/i.test(m.file.name)):isVid(m.f);
+    const src=m.file?m.url:(yt?'':raw('media/'+parseM(m.f).base));
+    const edited=vid&&(m.file?m.edit:(String(m.f).includes('#')));
+    const vis=yt?`<div class="yt">YouTube<br>${esc(ytId(m.f))}</div>`:vid?`<video src="${esc(src)}" muted preload="metadata"></video>`:`<img src="${esc(src)}" alt="">`;
+    return `<div class="m">${m.file?'<span class="new">NEW</span>':''}${edited?'<span class="ed">✂ edited</span>':''}${vis}<div class="bar"><button type="button" data-mv="${k}" data-d="-1" aria-label="Move left">←</button>${vid?`<button type="button" data-ve="${k}" aria-label="Trim or crop video">✂</button>`:''}<button type="button" data-rm="${k}" aria-label="Remove">✕</button><button type="button" data-mv="${k}" data-d="1" aria-label="Move right">→</button></div></div>`;
   }).join('')||'<p class="hint">No photos or videos yet.</p>';
 }
 $('p_media').onclick=e=>{
+  const ve=e.target.closest('[data-ve]');if(ve){openVE(+ve.dataset.ve);return}
   const rm=e.target.closest('[data-rm]');if(rm){pm.splice(+rm.dataset.rm,1);drawPM();return}
   const mv=e.target.closest('[data-mv]');if(mv){const k=+mv.dataset.mv,j=k+(+mv.dataset.d);if(j<0||j>=pm.length)return;[pm[k],pm[j]]=[pm[j],pm[k]];drawPM()}
 };
@@ -392,7 +435,7 @@ $('postForm').onsubmit=async e=>{
   const btn=$('p_save');btn.disabled=true;
   try{
     const media=[];
-    for(let k=0;k<pm.length;k++){const m=pm[k];if(m.file){m.f=await uploadFile(m.file,`file ${k+1} of ${pm.length}`);delete m.file}media.push(m.f)}
+    for(let k=0;k<pm.length;k++){const m=pm[k];if(m.file){m.f=(await uploadFile(m.file,`file ${k+1} of ${pm.length}`))+(m.edit||'');delete m.file;delete m.edit}media.push(m.f)}
     const old=editingPost==null?null:POSTS[editingPost];
     const post={id:old?.id||slug(title)+'-'+rid(),title,project:$('p_proj').value,date:$('p_date').value||today(),text:$('p_text').value.trim(),media};
     if(editingPost==null)POSTS.push(post);else POSTS[editingPost]=post;
@@ -404,6 +447,66 @@ $('postForm').onsubmit=async e=>{
   finally{btn.disabled=false}
 };
 $('newPost').onclick=()=>openPost(null);
+// ---------- VIDEO TRIM / CROP ----------
+let VE=null;
+const fmtS=t=>{t=Math.max(0,t||0);return Math.floor(t/60)+':'+(t%60).toFixed(1).padStart(4,'0')};
+function veCrop(){
+  const v=$('veVid'),VW=v.videoWidth||16,VH=v.videoHeight||9,A0=+$('veA').value,z=+$('veZ').value;
+  const A=A0||VW/VH; if(!A0&&z<=1.001)return null;
+  let cw,ch; if(A>VW/VH){cw=1;ch=(VW/A)/VH}else{ch=1;cw=(VH*A)/VW}
+  cw/=z;ch/=z;const X=+$('veX').value,Y=+$('veY').value;
+  return{x:X*(1-cw),y:Y*(1-ch),w:cw,h:ch,ar:A};
+}
+function veDraw(){
+  const v=$('veVid'),d=v.duration||0;
+  $('veSo').textContent=fmtS(+$('veS').value);$('veEo').textContent=fmtS(+$('veE').value);
+  $('veLen').textContent=d?`Clip length ${fmtS(+$('veE').value-+$('veS').value)} of ${fmtS(d)}`:'';
+  $('veZo').textContent=(+$('veZ').value).toFixed(1)+'×';$('veXo').textContent=Math.round($('veX').value*100)+'%';$('veYo').textContent=Math.round($('veY').value*100)+'%';
+  const c=veCrop(),box=$('veBox');
+  // place the frame overlay over the visible video picture (object-fit: contain)
+  const W=v.clientWidth,H=v.clientHeight,VW=v.videoWidth||W,VH=v.videoHeight||H,k=Math.min(W/VW,H/VH),pw=VW*k,ph=VH*k,ox=(W-pw)/2,oy=(H-ph)/2;
+  const fr=$('veFrame');fr.style.left=ox+'px';fr.style.top=oy+'px';fr.style.width=pw+'px';fr.style.height=ph+'px';fr.style.right='auto';fr.style.bottom='auto';
+  if(!c){box.hidden=true;return}
+  box.hidden=false;box.style.left=c.x*100+'%';box.style.top=c.y*100+'%';box.style.width=c.w*100+'%';box.style.height=c.h*100+'%';
+}
+function openVE(k){
+  const m=pm[k];VE={k,m};const P=m.file?parseM('x'+(m.edit||'')):parseM(m.f);VE.P=P;
+  const v=$('veVid');v.src=m.file?m.url:('media/'+P.base);
+  v.onerror=()=>{if(!m.file&&!v.dataset.fb){v.dataset.fb=1;v.src=raw('media/'+P.base)}};
+  delete v.dataset.fb;
+  $('vedit').hidden=false;document.body.style.overflow='hidden';
+  v.onloadedmetadata=()=>{
+    const d=v.duration||0;for(const id of ['veS','veE'])$(id).max=d.toFixed(1);
+    $('veS').value=P.start||0;$('veE').value=P.end!=null?P.end:d;
+    if(P.crop){const VW=v.videoWidth,VH=v.videoHeight,A=P.crop.ar;let cw=A>VW/VH?1:(VH*A)/VW;
+      const opt=[...$('veA').options].find(o=>Math.abs(+o.value-A)<0.01);
+      if(opt)$('veA').value=opt.value;else{const o=new Option('Saved shape','x');o.value=A.toFixed(4);$('veA').add(o);$('veA').value=o.value}
+      const z=Math.min(3,Math.max(1,cw/P.crop.w));$('veZ').value=z;
+      $('veX').value=P.crop.w<0.999?P.crop.x/(1-P.crop.w):0.5;$('veY').value=P.crop.h<0.999?P.crop.y/(1-P.crop.h):0.5;
+    }else{$('veA').value='0';$('veZ').value=1;$('veX').value=0.5;$('veY').value=0.5}
+    v.currentTime=+$('veS').value;veDraw();
+  };
+}
+function closeVE(){const v=$('veVid');v.pause();v.removeAttribute('src');v.load();$('vedit').hidden=true;document.body.style.overflow='';VE=null}
+for(const id of ['veS','veE'])$(id).addEventListener('input',ev=>{let s=+$('veS').value,e=+$('veE').value;if(e-s<0.5){if(ev.target.id==='veS')$('veS').value=Math.max(0,e-0.5);else $('veE').value=Math.min(+$('veE').max,s+0.5)}$('veVid').currentTime=+ev.target.value;veDraw()});
+for(const id of ['veA','veZ','veX','veY'])$(id).addEventListener('input',veDraw);
+$('veA').addEventListener('change',veDraw);
+addEventListener('resize',()=>{if(VE)veDraw()});
+$('veSetS').onclick=()=>{const t=$('veVid').currentTime;$('veS').value=Math.min(t,+$('veE').value-0.5);veDraw()};
+$('veSetE').onclick=()=>{const t=$('veVid').currentTime;$('veE').value=Math.max(t,+$('veS').value+0.5);veDraw()};
+$('vePlayCut').onclick=()=>{const v=$('veVid');v.currentTime=+$('veS').value;v.play()};
+$('veVid').addEventListener('timeupdate',()=>{const v=$('veVid');if(VE&&!v.paused&&v.currentTime>=+$('veE').value){v.pause();v.currentTime=+$('veS').value}});
+$('veReset').onclick=()=>{$('veS').value=0;$('veE').value=$('veE').max;$('veA').value='0';$('veZ').value=1;$('veX').value=0.5;$('veY').value=0.5;veDraw()};
+$('veCancel').onclick=closeVE;
+$('vedit').addEventListener('keydown',e=>{if(e.key==='Escape')closeVE()});
+$('veDone').onclick=()=>{
+  if(!VE)return;const v=$('veVid'),d=v.duration||0,s=+$('veS').value,e=+$('veE').value;
+  const o={start:s,end:(d&&e<d-0.1)?e:null,crop:veCrop()};
+  const frag=fragM(o);
+  if(VE.m.file)VE.m.edit=frag;else VE.m.f=parseM(VE.m.f).base+frag;
+  closeVE();drawPM();toast(frag?'Video edit set. Tap Save post to apply it.':'Video set back to full length. Tap Save post to apply it.');
+};
+
 
 // ---------- PROJECTS ----------
 let jImg='';

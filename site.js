@@ -10,9 +10,26 @@ const hex=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:null;
 const lum=c=>{const n=parseInt(c.slice(1),16),f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(n>>16)+.7152*f((n>>8)&255)+.0722*f(n&255)};
 
 let S={projects:[],focus:[],contact:{}},posts=[],filter='All';
-const isVid=f=>/\.(mp4|webm|mov)$/i.test(f);
+// media entries can carry edits: "clip.mp4#t=2.5,9&crop=x,y,w,h,aspect" (fractions of the frame)
+const parseM=f=>{const [b,h='']=String(f||'').split('#');const q=new URLSearchParams(h);let s=null,e=null,crop=null;
+  if(q.get('t')){const [a,c]=q.get('t').split(',');s=Math.max(0,+a||0);e=c!=null&&c!==''&&isFinite(+c)?+c:null}
+  if(q.get('crop')){const v=q.get('crop').split(',').map(Number);if(v.length===5&&v.every(n=>isFinite(n)&&n>=0)&&v[2]>0&&v[3]>0&&v[4]>0)crop={x:v[0],y:v[1],w:v[2],h:v[3],ar:v[4]}}
+  return{base:b,start:s,end:e,crop}};
+const isVid=f=>/\.(mp4|webm|mov)$/i.test(parseM(f).base);
 const ytId=u=>(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/.exec(u||'')||[])[1];
-const src=f=>/^(https:\/\/|media\/)/.test(f)?f:'media/'+f;
+const src=f=>{const b=parseM(f).base;return /^(https:\/\/|media\/)/.test(b)?b:'media/'+b};
+// builds a <video> that plays only the trimmed part and shows only the cropped area
+function vidHTML(f,mode){
+  const m=parseM(f),s=m.start||0,e=m.end;
+  const frag=mode==='tile'?`#t=${(s+0.5).toFixed(2)}`:(m.start!=null||e!=null?`#t=${s}${e!=null?','+e:''}`:'');
+  const data=`data-s="${s}"${e!=null?` data-e="${e}"`:''}`;
+  const u=esc(src(f)+frag);
+  if(mode==='tile'){const pos=m.crop?` style="object-position:${((m.crop.x+m.crop.w/2)*100).toFixed(1)}% ${((m.crop.y+m.crop.h/2)*100).toFixed(1)}%"`:'';
+    return `<video src="${u}" ${data} muted playsinline preload="metadata"${pos}></video>`}
+  if(!m.crop)return `<video src="${u}" ${data} controls autoplay playsinline></video>`;
+  const c=m.crop;
+  return `<div class="vc" style="aspect-ratio:${c.ar};width:min(100%,calc((100vh - 210px)*${c.ar}))"><video src="${u}" ${data} autoplay playsinline style="width:${(100/c.w).toFixed(3)}%;height:${(100/c.h).toFixed(3)}%;left:${(-c.x/c.w*100).toFixed(3)}%;top:${(-c.y/c.h*100).toFixed(3)}%"></video></div><div class="vbar"><button class="vpp" aria-label="Play or pause">❚❚</button><input class="vseek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek"><span class="vt">0:00</span><button class="vmu" aria-label="Mute or unmute">🔊</button></div>`;
+}
 const parseDate=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
 const projOf=p=>p.project||p.tag||'';
 const postsFor=t=>posts.filter(p=>projOf(p)===t);
@@ -74,7 +91,7 @@ function gallery(p){
   return `<div class="gal ${cls}">${md.map((f,k)=>{
     let inner;
     if(ytId(f))inner=`<img src="https://i.ytimg.com/vi/${esc(ytId(f))}/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span>`;
-    else if(isVid(f))inner=`<video src="${esc(src(f))}#t=0.5" muted playsinline preload="metadata"></video><span class="play"></span>`;
+    else if(isVid(f))inner=`${vidHTML(f,'tile')}<span class="play"></span>`;
     else inner=`<img src="${esc(src(f))}" alt="" loading="lazy">`;
     const span=k===n-1&&lastSpan>1&&k>0?` style="grid-column:span ${lastSpan};aspect-ratio:${lastSpan}/1"`:'';
     return `<button class="tile" data-post="${esc(p.id)}" data-i="${k}"${span} aria-label="Open ${isVid(f)||ytId(f)?'video':'photo'} ${k+1} of ${n}">${inner}</button>`;
@@ -144,7 +161,7 @@ function drawLB(){
   const f=LB.md[LB.i],st=$('lbStage');
   let m;
   if(ytId(f))m=`<a class="ytl" href="${esc(f)}" target="_blank" rel="noopener">▶ Watch on YouTube ↗</a>`;
-  else if(isVid(f))m=`<video src="${esc(src(f))}" controls autoplay playsinline></video>`;
+  else if(isVid(f))m=vidHTML(f,'lb');
   else m=`<img src="${esc(src(f))}" alt="">`;
   st.innerHTML=m+(LB.md.length>1?'<button class="ar l" data-d="-1" aria-label="Previous">‹</button><button class="ar r" data-d="1" aria-label="Next">›</button>':'');
   $('lbCnt').textContent=LB.md.length>1?`${LB.i+1} / ${LB.md.length}`:'';
@@ -160,6 +177,18 @@ addEventListener('keydown',e=>{
   if($('lb').classList.contains('on')){if(e.key==='Escape')closeLB();else if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1);return}
   if(e.key==='Escape'&&$('sheet').classList.contains('on'))closeSheet();
 });
+// keep playback inside the trimmed part
+const tS=v=>+v.dataset.s||0,tE=v=>v.dataset.e!=null?+v.dataset.e:(v.duration||Infinity);
+const fmtT=t=>{t=Math.max(0,t||0);return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')};
+function syncBar(v){const st=v.closest('#lbStage');if(!st)return;const sk=st.querySelector('.vseek');if(!sk)return;
+  const a=tS(v),b=tE(v);sk.max=Math.max(0.01,b-a);sk.value=Math.min(sk.max,Math.max(0,v.currentTime-a));st.querySelector('.vt').textContent=fmtT(v.currentTime-a)+' / '+fmtT(b-a);st.querySelector('.vpp').textContent=v.paused?'▶':'❚❚';st.querySelector('.vmu').textContent=v.muted?'🔇':'🔊'}
+for(const ev of ['loadedmetadata','play'])document.addEventListener(ev,e=>{const v=e.target;if(v.tagName!=='VIDEO'||v.dataset.s==null)return;if(v.closest('.tile'))return;if(v.currentTime<tS(v)-0.05||v.currentTime>=tE(v)-0.05)v.currentTime=tS(v);syncBar(v)},true);
+for(const ev of ['timeupdate','pause','volumechange'])document.addEventListener(ev,e=>{const v=e.target;if(v.tagName!=='VIDEO'||v.dataset.s==null||v.closest('.tile'))return;if(ev==='timeupdate'&&v.currentTime>=tE(v)-0.03){v.pause();v.currentTime=tS(v)}syncBar(v)},true);
+$('lbStage').addEventListener('click',e=>{const v=$('lbStage').querySelector('video');if(!v)return;
+  if(e.target.closest('.vpp')||e.target.closest('.vc')){v.paused?v.play():v.pause();return}
+  if(e.target.closest('.vmu')){v.muted=!v.muted}});
+$('lbStage').addEventListener('input',e=>{if(!e.target.classList.contains('vseek'))return;const v=$('lbStage').querySelector('video');if(v)v.currentTime=tS(v)+(+e.target.value)});
+
 let tx=null;
 $('lb').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
 $('lb').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)step(dx<0?1:-1)});

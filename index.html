@@ -260,6 +260,13 @@ footer a{color:#fff;text-decoration:none}
 .lb .stage{position:relative;display:grid;place-items:center;min-height:0;padding:0 64px}
 .lb .stage img,.lb .stage video{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;border-radius:6px}
 .lb .stage a.ytl{color:#fff;font-weight:800;font-size:22px}
+.lb .stage{grid-auto-flow:row;align-content:center}
+.vc{position:relative;overflow:hidden;border-radius:6px;background:#000;cursor:pointer;max-height:calc(100vh - 210px)}
+.vc video{position:absolute;max-width:none!important;max-height:none!important;border-radius:0!important}
+.vbar{display:flex;align-items:center;gap:10px;width:min(100%,560px);margin:10px auto 0;color:#fff}
+.vbar button{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:15px;flex:none}
+.vbar .vseek{flex:1;accent-color:var(--hi)}
+.vbar .vt{font-size:13px;opacity:.8;min-width:84px;text-align:right}
 .lb .ar{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:26px}
 .lb .ar:hover{background:rgba(255,255,255,.26)}
 .lb .ar.l{left:8px}.lb .ar.r{right:8px}
